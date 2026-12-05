@@ -1,8 +1,0 @@
-# The privacy pages stay readable: Meta checks them before the WhatsApp app can go live.
-User-agent: facebookexternalhit
-Allow: /privacy
-Disallow: /
-
-User-agent: *
-Allow: /privacy
-Disallow: /
