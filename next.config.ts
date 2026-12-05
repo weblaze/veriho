@@ -44,6 +44,8 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: securityHeaders },
       // The doctor's report link carries its access token in the path: never send it on as a referrer.
       { source: "/r/:path*", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
+      // The privacy policy is public on purpose (Meta checks it before the WhatsApp app can go live).
+      { source: "/privacy", headers: [{ key: "X-Robots-Tag", value: "all" }] },
     ];
   },
 };

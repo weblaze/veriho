@@ -1,2 +1,4 @@
 User-agent: *
+# The privacy policy stays readable: Meta checks it before the WhatsApp app can go live.
+Allow: /privacy
 Disallow: /
