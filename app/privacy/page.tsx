@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Mark } from "@/components/ui";
 
 // Public page: Meta needs a privacy policy URL before the WhatsApp app can go live.
@@ -63,7 +64,8 @@ export default function PrivacyPage() {
           Records are kept while the company uses VeriHO, so a project&apos;s history stays complete. To have your
           information removed, or to get a copy of it, ask your company&apos;s VeriHO coordinator or email{" "}
           <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. We remove your personal details and your WhatsApp link within 30
-          days; the company may keep work records it needs, without your name or number.
+          days; the company may keep work records it needs, without your name or number.{" "}
+          <Link href="/privacy/delete">How to ask for deletion</Link>.
         </p>
         <p>To stop VeriHO messaging you on WhatsApp, simply stop writing to it: it can only reply within 24 hours of your last message.</p>
       </section>
