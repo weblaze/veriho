@@ -1,8 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { readSessionValue, SESSION_COOKIE } from "@/lib/session";
 
-// Everything needs a signed-in person (or the office login) except login, the privacy policy, the doctor report, and the machine endpoints (which check their own secrets).
-const PUBLIC = [/^\/login/, /^\/privacy/, /^\/r\//, /^\/api\/whatsapp/, /^\/api\/cron/, /^\/api\/health/];
+// Everything needs a signed-in person (or the office login) except login, the privacy, terms and deletion pages, the doctor report, and the machine endpoints (which check their own secrets).
+const PUBLIC = [/^\/login/, /^\/(privacy|terms|delete)$/, /^\/r\//, /^\/api\/whatsapp/, /^\/api\/cron/, /^\/api\/health/];
 
 export async function middleware(req: NextRequest) {
   const { pathname, search } = req.nextUrl;

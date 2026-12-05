@@ -65,7 +65,7 @@ export default function PrivacyPage() {
           information removed, or to get a copy of it, ask your company&apos;s VeriHO coordinator or email{" "}
           <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. We remove your personal details and your WhatsApp link within 30
           days; the company may keep work records it needs, without your name or number.{" "}
-          <Link href="/privacy/delete">How to ask for deletion</Link>.
+          <Link href="/delete">How to ask for deletion</Link>.
         </p>
         <p>To stop VeriHO messaging you on WhatsApp, simply stop writing to it: it can only reply within 24 hours of your last message.</p>
       </section>
