@@ -64,8 +64,9 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
       <details className="card more" style={{ marginBottom: 16 }} open={people.length < 3}>
         <summary>How to add someone</summary>
         <ol className="stack-2" style={{ margin: "8px 0 0", paddingLeft: 20 }}>
-          <li><span className="tn-body-strong">Add them here</span> with their role. For a supervisor or doctor, tick their sites: that makes them the site&apos;s supervisor or doctor.</li>
+          <li><span className="tn-body-strong">Add them here</span> with just a name and a role. No site needed: add as many people as you like first.</li>
           <li><span className="tn-body-strong">Send them their WhatsApp link</span> (by SMS, or forward it on WhatsApp). Tapping it opens a chat with VeriHO{number ? ` (+${number})` : ""} with <span className="tn-data">START</span> and their code typed in; they just press send. Each code works once.</li>
+          <li><span className="tn-body-strong">Link them to sites later.</span> When you create a project, pick its supervisor and doctor, or change them on the project page. One supervisor or doctor can look after any number of sites.</li>
           <li><span className="tn-body-strong">Optional: give them a web login</span> if they want to use VeriHO in a browser too. Supervisors and doctors don&apos;t need one.</li>
         </ol>
         <p className="tn-caption" style={{ marginTop: 8 }}>
@@ -104,7 +105,7 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
                           {!p.phone ? <span>· <Edit value="" cmd={{ type: "person.patch", id: p.id, patch: {} }} field="phone" placeholder="add phone" label="Phone" /></span> : null}
                           {p.pass_hash ? <span>· web login <span className="tn-data">{p.username}</span></span> : null}
                           {role === "supervisor" || role === "doctor" ? (
-                            <span>· {sites.length ? `${role === "doctor" ? "Doctor" : "Supervisor"} of ${sites.map((s) => s.city).join(", ")}` : "No site yet"}</span>
+                            <span>· {sites.length ? `${role === "doctor" ? "Doctor" : "Supervisor"} of ${sites.map((s) => s.city).join(", ")}` : "No site yet (pick them when you make a project)"}</span>
                           ) : null}
                         </span>
                       </div>
@@ -142,16 +143,16 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
                 <input className="tn-input" name="phone" inputMode="tel" defaultValue={editing?.phone ?? ""} placeholder="+91 98100 00000" />
                 <span className="tn-help">For the Call button and for sending the report from your own WhatsApp. VeriHO messages go to the number they connect with.</span>
               </label>
-              {projects.length ? (
+              {editing && (editing.role === "supervisor" || editing.role === "doctor") && projects.length ? (
                 <fieldset className="stack-2" style={{ border: 0, padding: 0, margin: 0 }}>
-                  <legend className="tn-label" style={{ marginBottom: 8 }}>Sites (supervisors and doctors)</legend>
+                  <legend className="tn-label" style={{ marginBottom: 8 }}>Sites they look after</legend>
                   {projects.map((x) => (
                     <label key={x.id} className="check">
                       <input type="checkbox" name="sites" value={x.id} defaultChecked={editingSites.includes(x.id)} />
                       <span>{x.city} · {x.name} <span className="tn-data tn-muted">{x.code}</span></span>
                     </label>
                   ))}
-                  <span className="tn-help">A site has one supervisor and one doctor; ticking a site here replaces whoever had it.</span>
+                  <span className="tn-help">Tick as many sites as you like. A site has one supervisor and one doctor, so ticking a site here replaces whoever had it. You can also set this on the project itself.</span>
                 </fieldset>
               ) : null}
               <div className="tn-row">

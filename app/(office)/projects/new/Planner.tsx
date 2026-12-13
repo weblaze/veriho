@@ -25,7 +25,7 @@ export function Planner(props: {
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [doctorId, setDoctorId] = useState("");
-  const [supervisorId, setSupervisorId] = useState(props.supervisors[0]?.id ?? "");
+  const [supervisorId, setSupervisorId] = useState("");
   const [coordinatorId, setCoordinatorId] = useState(props.coordinators[0]?.id ?? "");
   const [startDate, setStartDate] = useState(props.defaultStart);
   const [plannedDays, setPlannedDays] = useState(first?.days ?? 45);
@@ -122,6 +122,7 @@ export function Planner(props: {
               <option value="">Add later</option>
               {props.supervisors.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
             </select>
+            <span className="tn-help">One supervisor can look after several sites. Pick later if you are not sure yet.</span>
           </label>
           <label className="tn-field">
             <span className="tn-label">Coordinator</span>

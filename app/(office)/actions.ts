@@ -191,7 +191,7 @@ export async function savePersonAction(form: FormData) {
     await sb.from("people").update({ current_project_id: role === "supervisor" && sites.length === 1 ? sites[0] : null }).eq("id", saved.id);
   }
   refreshAll();
-  redirect(withMsg(`/people?edit=${saved.id}`, id ? `${name} saved` : `${name} added. Send them their WhatsApp link below.`));
+  redirect(withMsg(`/people?edit=${saved.id}`, id ? `${name} saved` : `${name} added. Send them their WhatsApp link below. Link them to a site when you make a project.`));
 }
 
 export async function unlinkPersonAction(form: FormData) {
