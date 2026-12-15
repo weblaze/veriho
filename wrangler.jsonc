@@ -9,6 +9,9 @@
     "binding": "ASSETS"
   },
   "observability": { "enabled": true },
+  // Design Matrix copy: served at its own subdomain (the zone lives in the VeriART Cloudflare account).
+  "workers_dev": false,
+  "routes": [{ "pattern": "tdm.veriho.in", "custom_domain": true }],
   // Non-secret config. Secrets (SUPABASE_SECRET_KEY, WHATSAPP_TOKEN, WHATSAPP_APP_SECRET,
   // WHATSAPP_VERIFY_TOKEN, GEMINI_API_KEY, OFFICE_PIN, CRON_SECRET, SESSION_SECRET, PASSPHRASE_PEPPER) and the
   // account-specific SUPABASE_URL and APP_URL are uploaded with `npx wrangler secret bulk .prod-secrets.json`.
