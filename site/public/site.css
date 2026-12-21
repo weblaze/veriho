@@ -86,7 +86,7 @@ a { color: inherit; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* Header */
-.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); transition: background-color .3s ease-out; }
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--surface) 92%, transparent); border-bottom: 1px solid var(--line); transition: background-color .3s ease-out; }
 .top__in { display: flex; align-items: center; gap: 24px; min-height: 64px; }
 .top__nav { display: flex; gap: 28px; margin-inline: auto; font-size: .9375rem; }
 .top__nav a { text-decoration: none; padding-block: 12px; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 1px no-repeat; transition: background-size .35s var(--out); }
@@ -128,18 +128,18 @@ a { color: inherit; }
 .sheet .axl { fill: none; stroke: var(--line-strong); stroke-width: 1; stroke-dasharray: 2 6; opacity: .7; }
 .sheet .axb circle { fill: var(--surface); stroke: var(--line-strong); }
 .sheet .dim { fill: none; stroke: var(--ink-muted); stroke-width: 1; }
-.sheet text { font: 400 11px/1 var(--mono); letter-spacing: .1em; fill: var(--ink-muted); text-transform: uppercase; }
+.sheet text { font: 400 11px/1 var(--mono); fill: var(--ink-muted); }
 .sheet .say { font: 400 17px/1 var(--sans); letter-spacing: 0; fill: var(--ink); text-transform: none; }
 .sheet .bub__t { letter-spacing: .02em; }
-.sheet .stamp-t { fill: #fff; font-size: 10px; letter-spacing: .08em; }
+.sheet .stamp-t { fill: #fff; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
 .sheet .ot__ring { stroke: var(--scrub); stroke-width: 3; }
 .sheet .tg rect { fill: var(--surface-raised); stroke: var(--line-strong); }
 .sheet .tg .tg--c { fill: var(--scrub-soft); stroke: var(--scrub); }
-.sheet .tg text { fill: var(--ink); letter-spacing: .06em; }
+.sheet .tg text { fill: var(--ink); }
 .sheet .bub rect { fill: var(--scrub-soft); stroke: var(--scrub); stroke-width: 1; }
 .sheet .lead { fill: none; stroke: var(--scrub); stroke-width: 1.5; }
 .sheet .dot { fill: var(--scrub); }
-.sheet .sug text { fill: var(--scrub); letter-spacing: .08em; }
+.sheet .sug text { fill: var(--scrub); }
 .sheet .sug path { fill: none; stroke: var(--scrub); stroke-width: 1.5; }
 .sheet .tb path { fill: none; stroke: var(--ink-muted); stroke-width: 1; }
 @media (max-width: 720px) {
@@ -440,7 +440,7 @@ a { color: inherit; }
 .sheet .rp { cursor: pointer; outline: none; }
 .sheet .rp rect { fill: var(--surface); stroke: var(--line-strong); transition: fill .15s ease-out; }
 .sheet .rp path { fill: none; stroke: var(--ink-muted); stroke-width: 1.4; }
-.sheet .rp text { fill: var(--ink); letter-spacing: .08em; }
+.sheet .rp text { fill: var(--ink); }
 .sheet .rp:hover rect { fill: var(--surface-sunken); }
 .sheet .rp:focus-visible rect { stroke: var(--scrub); stroke-width: 2; }
 @media (hover: hover) and (pointer: fine) { .sheet .room:hover { fill-opacity: .08; } }
@@ -476,7 +476,7 @@ a { color: inherit; }
 }
 
 /* sheet label: which sheet of the drawing set you are on */
-.hud { position: fixed; left: var(--gut); bottom: 20px; z-index: 9; display: none; align-items: baseline; gap: 12px; font: 400 12px/1 var(--mono); letter-spacing: .06em; color: var(--ink-muted); pointer-events: none; opacity: 0; transition: opacity .3s var(--ease), color .3s var(--ease); }
+.hud { position: fixed; left: var(--gut); bottom: 20px; z-index: 9; display: none; align-items: baseline; gap: 12px; font: 400 12px/1 var(--mono); color: var(--ink-muted); pointer-events: none; opacity: 0; transition: opacity .3s var(--ease), color .3s var(--ease); }
 .hud.is-on { opacity: 1; }
 @media (min-width: 1200px) { .hud { display: flex; } }
 @media (scripting: none) { .hud { display: none !important; } }
