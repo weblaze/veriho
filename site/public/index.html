@@ -136,6 +136,29 @@
   <p class="mf" data-mf>Supervisors send a photo or a voice note on WhatsApp. VeriHO files it to the project and <em>suggests who needs it.</em> The coordinator confirms in one click.</p>
 </section>
 
+<!-- 1b. Many sites, one head office: the cubes -->
+<section class="sec hubs wrap" id="sites" aria-labelledby="hub-h">
+  <div class="hubs__top">
+    <h2 class="hubs__h" id="hub-h" data-words>
+      <span class="hl hubs__a"><span class="w"><span class="wi">Many</span></span> <span class="w"><span class="wi">sites,</span></span></span>
+      <span class="hl hubs__b"><span class="w"><span class="wi">one</span></span> <span class="w"><span class="wi">head</span></span> <span class="w"><span class="wi">office<i class="stop" aria-hidden="true"></i><span class="vh">.</span></span></span></span>
+    </h2>
+    <p class="hubs__note">Supervisors keep sending what they send today: a photo, a voice note, a location. VeriHO does the filing.</p>
+  </div>
+  <div class="cubes cubes--hub" data-cubes="hub" role="img" aria-label="Nine sample sites send photos and notes into one head office, drawn as small blocks joined by thin green lines.">
+    <canvas aria-hidden="true"></canvas>
+    <p class="lab cubes__lab" aria-hidden="true">9 sites &rarr; 1 record</p>
+  </div>
+  <ol class="sflow" aria-label="From site to doctor">
+    <li><b>Receive</b><span>A photo, voice note or location arrives on WhatsApp.</span></li>
+    <li><b>File</b><span>It is filed to the project, with its trade and zone.</span></li>
+    <li><b>Suggest</b><span>VeriHO suggests who needs it.</span></li>
+    <li><b>Confirm</b><span>The coordinator confirms in one click.</span></li>
+    <li><b>Report</b><span>The doctor gets a daily report.</span></li>
+  </ol>
+  <p class="sample">Sample sites. Point at one, or click it.</p>
+</section>
+
 <section class="sec planfig wrap" aria-label="A message from site, filed on its room">
   <figure class="sheet" id="sheet">
       <svg viewBox="0 0 1280 480" role="img" aria-label="Sample floor plan of a clinic. A message from site, ceiling grid done in the OT, is filed as a photo on the OT room, tagged ceiling and critical zone, and suggested to the doctor.">
@@ -359,6 +382,12 @@
 
 <!-- 4. Coordinator -->
 <section class="sec conf wrap" id="confirm" aria-labelledby="conf-h">
+  <div class="conf__fan">
+    <p class="lab">Once approved</p>
+    <div class="cubes cubes--fan" data-cubes="fan" role="img" aria-label="Once the coordinator approves an update, it goes into the doctor's daily report, to procurement and the head right away, and to the project record. Drawn as blocks hanging from one green dot.">
+      <canvas aria-hidden="true"></canvas>
+    </div>
+  </div>
   <div class="conf__text">
     <h2 class="h2" id="conf-h" data-reveal>Nothing reaches the doctor until the coordinator says so.</h2>
     <p data-reveal class="body">Each update is one card: the photo, a one-line note, tags, and who VeriHO suggests. Change a suggestion in one tap. Approve sends it on. Hold keeps it back.</p>
@@ -504,7 +533,7 @@
 <section class="close on-dark" id="contact" aria-labelledby="close-h">
   <div class="wrap close__in">
     <h2 class="h1 close__h" id="close-h" data-split>See it on your own sites.</h2>
-    <div class="close__side"><div class="close__grid" aria-hidden="true"><i></i><i></i><i class="g"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="close__side"><div class="cubes cubes--mark" data-cubes="mark" role="img" aria-label="Nine records, one of them green: the one that needs you."><canvas aria-hidden="true"></canvas></div>
       <p class="lede" data-reveal>Book a walkthrough and we will show VeriHO with a project like yours.</p>
       <div class="actions" data-reveal>
         <a class="btn btn--primary" id="cta" href="mailto:veriart.tec@gmail.com?subject=VeriHO%20walkthrough">Book a walkthrough</a>
@@ -537,6 +566,7 @@
 <script src="/vendor/lenis.min.js"></script>
 <script src="/vendor/ScrollTrigger.min.js"></script>
 <script src="/field.js"></script>
+<script src="/cubes.js"></script>
 <script src="/site.js"></script>
 </body>
 </html>

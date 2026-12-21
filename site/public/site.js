@@ -416,11 +416,21 @@
       .to(msgs[3], { opacity: 1, y: 0, duration: 0.45, ease: EASE }, 5.3);
     ScrollTrigger.create({ trigger: ".phone__body", start: "top 70%", once: true, onEnter: () => chat.play() });
 
-    /* the close: nine cells, the last one to light is the one that needs you */
-    gsap.fromTo(".close__grid i", { opacity: 0, scale: 0.6 }, {
-      opacity: 1, scale: 1, duration: 0.7, ease: EASE,
-      stagger: (i) => (i === 2 ? 0.7 : (i > 2 ? i - 1 : i) * 0.07),
-      scrollTrigger: { trigger: ".close__grid", start: "top 85%", once: true },
+    /* the five steps under the cubes fill as they are read */
+    const flow = $(".sflow");
+    if (flow) {
+      const li = $$("li", flow); flow.classList.add("is-live");
+      ScrollTrigger.create({ trigger: flow, start: "top 88%", end: "top 42%", scrub: 0.4, onUpdate: (self) => {
+        const p = self.progress, n = Math.min(li.length - 1, Math.floor(p * li.length));
+        flow.style.setProperty("--rp", p);
+        li.forEach((x, i) => { x.classList.toggle("is-on", p > 0 && i <= n); x.classList.toggle("is-now", p > 0 && i === n); });
+      } });
+      flow.style.setProperty("--rp", 0);
+    }
+    $$("[data-words]").forEach((h) => {
+      const st = { trigger: h, start: "top 85%", once: true };
+      gsap.fromTo($$(".wi", h), { yPercent: 112 }, { yPercent: 0, duration: 1, ease: EASE, stagger: { amount: 0.3, ease: "power2.out" }, scrollTrigger: st });
+      gsap.fromTo($$(".stop", h), { scale: 0 }, { scale: 1, duration: 0.6, delay: 0.55, ease: EASE, scrollTrigger: st });
     });
   }
 
