@@ -97,8 +97,8 @@ a { color: inherit; }
 .brand__name { font-weight: 600; font-size: 1.375rem; letter-spacing: -.01em; }
 .mark__cells { fill: var(--ink); } .mark__one { fill: var(--scrub); }
 .top .btn { margin-left: auto; }
-@media (min-width: 861px) { .top .btn { margin-left: 0; } }
-@media (max-width: 860px) { .top__nav { display: none; } }
+@media (min-width: 1081px) { .top .btn { margin-left: 0; } }
+@media (max-width: 1080px) { .top__nav { display: none; } }
 
 /* Photos: a record, shown whole, with the time and place on it */
 .photo { position: relative; border-radius: 6px; overflow: hidden; background: var(--surface-sunken); }
@@ -250,33 +250,6 @@ a { color: inherit; }
 .still .wi, .still .stop, .still .sheet [data-p] { opacity: 1 !important; transform: none !important; }
 .still .sheet .d { stroke-dashoffset: 0 !important; }
 
-/* 3. The big moment */
-.moment { overflow-x: clip; }
-.moment__pin { min-height: 100svh; display: flex; align-items: center; padding-block: clamp(56px, 9vw, 112px); }
-.moment__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 112px); align-items: center; }
-.moment .h2 { max-width: 14ch; }
-.beats { margin-top: 32px; display: grid; gap: 16px; }
-.beat { font-size: clamp(1.3rem, 2vw, 1.9rem); line-height: 1.3; font-weight: 400; max-width: 24ch; color: var(--ink); }
-.moment.is-pinned .beats { gap: 0; }
-.moment.is-pinned .beat { grid-area: 1 / 1; }
-.stage { position: relative; }
-.sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 1.4vw, 16px); width: min(100%, 72svh); aspect-ratio: 1; margin-inline: auto; }
-.site { position: relative; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface-raised); overflow: hidden; }
-.tile { position: absolute; display: block; width: 44%; aspect-ratio: 4 / 3; left: 12%; top: 16%; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .35); }
-.tile:nth-of-type(2) { left: 36%; top: 34%; }
-.t1 { background: linear-gradient(160deg, #c3cbcc 0 55%, #46505a 55%); }
-.t2 { background: linear-gradient(90deg, #ddd6ca 0 50%, #a4a39e 50%); }
-.t3 { background: linear-gradient(120deg, #a9cfcc, #7fb0ac); }
-.site__l { position: absolute; left: 10px; bottom: 10px; font-weight: 400; color: var(--ink-muted); font-size: .75rem; }
-.site__x { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px; background: var(--scrub); color: var(--on-scrub); border-radius: 0 0 3px 3px; font-weight: 600; font-size: clamp(.75rem, 1.3vw, 1rem); line-height: 1.2; }
-.site--exc .site__l { display: none; }
-@media (max-width: 900px) {
-  .moment__pin { min-height: 0; }
-  .moment__in { grid-template-columns: minmax(0, 1fr); }
-  .moment .h2 { max-width: none; }
-  .sites { width: min(100%, 440px); }
-}
-
 /* 4. Inbox */
 .inbox, .exc { background: var(--surface-raised); border: 1px solid var(--line); border-radius: 6px; padding: clamp(14px, 2vw, 24px); }
 .inbox__head, .exc__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
@@ -412,7 +385,7 @@ a { color: inherit; }
 .menu a { display: block; padding: 14px 0; border-top: 1px solid var(--line); text-decoration: none; font-size: 1.0625rem; }
 .menu a:first-child { border-top: 0; }
 .menu.is-open { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
-@media (max-width: 860px) { .top__menu { display: block; } .menu { display: block; } .top .btn { margin-left: auto; } }
+@media (max-width: 1080px) { .top__menu { display: block; } .menu { display: block; } .top .btn { margin-left: auto; } }
 @media (scripting: none) { .top__menu, .menu { display: none; } }
 @media (max-width: 480px) { .top__in { gap: 12px; } .top .btn { white-space: nowrap; padding: 0 14px; font-size: .875rem; } }
 
@@ -445,13 +418,6 @@ a { color: inherit; }
 .range::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 3px; background: var(--scrub); border: 2px solid var(--surface-raised); box-shadow: 0 0 0 1px var(--scrub); transition: scale .16s var(--ease); }
 .range::-moz-range-thumb { width: 16px; height: 16px; border-radius: 3px; background: var(--scrub); border: 2px solid var(--surface-raised); box-shadow: 0 0 0 1px var(--scrub); }
 .range:active::-webkit-slider-thumb { scale: 1.15; }
-
-/* the beat rail beside the pinned moment */
-.rail { display: none; gap: 6px; margin-top: 28px; }
-.moment.is-pinned .rail { display: flex; }
-.rail i { width: 32px; height: 2px; background: var(--line-strong); transition: background-color .25s ease-out; }
-.rail i.on { background: var(--scrub); }
-
 
 /* sheet label: which sheet of the drawing set you are on */
 @media (prefers-reduced-motion: reduce) { .thread b { display: none !important; } }
@@ -576,3 +542,28 @@ a { color: inherit; }
 
 .conf__fan { grid-column: 1 / -1; margin-bottom: clamp(16px, 3vw, 48px); }
 .conf__fan .lab { margin-bottom: 4px; }
+
+/* ===== Pass 8: one story ===== */
+/* the header is the table of contents: chapters you have read are inked in, the rest wait */
+.top__nav { gap: clamp(18px, 2.2vw, 32px); }
+.top__nav a { color: var(--ink-muted); transition: background-size .35s var(--out), color .3s var(--ease); }
+.top__nav a.is-done, .top__nav a[aria-current="true"] { color: var(--ink); }
+.menu a.is-done, .menu a[aria-current="true"] { font-weight: 600; }
+
+/* each chapter opens the same way: the thread drops in from the seam and lands on its number */
+.chap { --lh: clamp(48px, 7vw, 104px); grid-column: 1 / -1; position: relative; display: flex; align-items: baseline; gap: 14px; margin: 0 0 clamp(28px, 4vw, 56px); padding-left: 24px; font: 600 .75rem/1.2 var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-muted); }
+.chap b { color: var(--scrub); font-weight: 600; }
+.chap__l { position: absolute; left: 0; bottom: calc(50% - 1px); width: 1px; height: var(--lh); background: var(--thread); transform-origin: top; }
+.chap__d { position: absolute; left: -4px; top: calc(50% - 4px); width: 9px; height: 9px; border-radius: 50%; background: var(--thread); }
+.planfig { padding-top: clamp(56px, 8vw, 112px); }
+
+/* the dark chapters open out of the page, the way a card does, instead of cutting in */
+.panel { position: relative; isolation: isolate; background: none; }
+.panel__bg { position: absolute; inset: 0; z-index: -1; background: var(--surface); pointer-events: none; }
+.close.panel .panel__bg { bottom: -1px; }
+
+/* the coordinator: the text and the inbox side by side, then the payoff under both */
+.conf { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0; }
+.conf__main { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 112px); align-items: start; }
+.conf__fan { margin-top: clamp(32px, 6vw, 96px); margin-bottom: 0; }
+@media (max-width: 900px) { .conf__main { grid-template-columns: minmax(0, 1fr); gap: 40px; } }

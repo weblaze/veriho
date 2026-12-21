@@ -267,7 +267,7 @@
     menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) { set(false); btn.focus(); } });
     document.addEventListener("click", (e) => { if (!e.target.closest(".top")) set(false); });
-    matchMedia("(min-width: 861px)").addEventListener("change", (e) => e.matches && set(false));
+    matchMedia("(min-width: 1081px)").addEventListener("change", (e) => e.matches && set(false));
   })();
 
   /* ---------- copy the contact address ---------- */
@@ -298,6 +298,18 @@
       th.style.setProperty("--p", `${p * 100}%`); dot.style.top = `calc(${p * 100}% - ${p * 6}px)`;
     };
     addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  })();
+
+  /* ---------- the story's place: the header names the chapter you are in and inks in the ones behind you ---------- */
+  (() => {
+    const links = $$("a[data-ch]"), tops = [1, 2, 3, 4, 5, 6, 7].map((n) => $(`section[data-ch="${n}"]`)), after = $("#needs");
+    const paint = () => {
+      const y = innerHeight * 0.55;
+      let cur = -1; tops.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) cur = i; });
+      if (after.getBoundingClientRect().top <= y) cur = 7;
+      links.forEach((a) => { const i = +a.dataset.ch - 1; a.classList.toggle("is-done", i < cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    };
+    addEventListener("scroll", paint, { passive: true }); addEventListener("resize", paint); paint();
   })();
 
   if (!hasG) { document.documentElement.classList.add("still"); return; }
@@ -434,55 +446,24 @@
     });
   }
 
-  /* ---------- the big moment: photos in, one record per site, and the grid becomes the mark ---------- */
-  const sec = $("#how");
-  const tiles = $$(".tile", sec), sites = $$(".site", sec), exc = $(".site--exc", sec), grid = $(".sites", sec);
-  const others = sites.filter((s) => s !== exc), labels = $$(".site__l", sec), beats = $$(".beat", sec), band = $(".site__x", sec), stage = $(".stage", sec);
-  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const scatter = tiles.map(() => ({ x: rnd() - 0.5, y: rnd() - 0.5, r: (rnd() - 0.5) * 80 }));
-  const from = () => ({
-    x: (i) => scatter[i].x * stage.clientWidth * 1.5, y: (i) => scatter[i].y * stage.clientHeight * 1.5, rotation: (i) => scatter[i].r,
-    opacity: 0, scale: 0.55, ease: "power2.out", stagger: { each: 0.012, from: "random" },
-  });
-
-  const ticks = $$(".rail i");
-  gsap.matchMedia().add({ pinned: "(prefers-reduced-motion: no-preference) and (min-width: 901px)", flat: "(prefers-reduced-motion: no-preference) and (max-width: 900px)" }, (ctx) => {
-    if (ctx.conditions.flat) {
-      gsap.from(tiles, { ...from(), duration: 1.1, ease: EASE, scrollTrigger: { trigger: stage, start: "top 80%", once: true } });
-      return;
-    }
-    sec.classList.add("is-pinned");
-    const ink = css("--ink", sec), green = css("--scrub", sec);
-    const tl = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: {
-        trigger: ".moment__pin", start: "top top", end: "+=320%", pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 1,
-        onUpdate: (self) => { const t = self.progress * self.animation.duration(), n = t < 0.95 ? 0 : t < 1.95 ? 1 : 2; ticks.forEach((x, i) => x.classList.toggle("on", i <= n)); },
-      },
+  /* ---------- chapters: the thread drops in and lands on each number ---------- */
+  if (move) {
+    $$(".chap").forEach((c) => {
+      const l = $(".chap__l", c), d = $(".chap__d", c), t = $$("b, span:not([aria-hidden])", c);
+      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: c, start: "top 96%", end: "top 58%", scrub: 0.4 } })
+        .fromTo(l, { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0)
+        .fromTo(d, { scale: 0 }, { scale: 1, duration: 0.2, ease: "power2.out" }, 0.85)
+        .fromTo(t, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.08 }, 0.8);
     });
-    tl.from(tiles, { ...from(), duration: 0.9 }, 0)
-      .to(beats[0], { autoAlpha: 0, y: -18, duration: 0.25 }, 0.95)
-      .fromTo(beats[1], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 1)
-      .from(labels, { opacity: 0, duration: 0.3 }, 1)
-      .from(band, { opacity: 0, duration: 0.3 }, 1)
-      .to(beats[1], { autoAlpha: 0, y: -18, duration: 0.25 }, 1.95)
-      .fromTo(beats[2], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 2)
-      .to(tiles, { opacity: 0, duration: 0.35 }, 2)
-      .to(labels.filter((l) => !exc.contains(l)), { opacity: 0, duration: 0.3 }, 2)
-      .to(others, { backgroundColor: ink, borderColor: ink, duration: 0.4 }, 2.05)
-      .to(exc, { backgroundColor: green, borderColor: green, duration: 0.4 }, 2.05)
-      .to(band, { opacity: 0, duration: 0.3 }, 3)
-      .to(grid, { gap: () => grid.clientWidth / 8, duration: 0.8, ease: "power2.inOut" }, 3)
-      .to(sites, { borderRadius: () => grid.clientWidth / 32, duration: 0.8, ease: "power2.inOut" }, 3)
-      .to({}, { duration: 0.5 });
-    return () => sec.classList.remove("is-pinned");
-  });
 
-  /* which section you are in: the nav underline stays, and the sheet label names it */
-  const navLinks = $$(".top__nav a, .menu a");
-  $$(".top__nav a").forEach((a) => {
-    const s = $(a.getAttribute("href"));
-    if (s) ScrollTrigger.create({ trigger: s, start: "top 45%", end: "bottom 45%", onToggle: (self) => navLinks.filter((x) => x.hash === a.hash).forEach((x) => (self.isActive ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"))) });
-  });
+    /* the dark chapters open out of the page: a rounded card that grows to the edges as it arrives, and lets go of them as it leaves */
+    $$(".panel").forEach((p) => {
+      const bg = $(".panel__bg", p), pad = () => Math.max(6, parseFloat(getComputedStyle($(".wrap", p)).paddingLeft) - 14);
+      const shut = () => `inset(0px ${pad()}px 0px ${pad()}px round 36px)`, open = "inset(0px 0px 0px 0px round 0px)";
+      gsap.fromTo(bg, { clipPath: shut }, { clipPath: open, ease: "none", scrollTrigger: { trigger: p, start: "top 98%", end: "top 28%", scrub: true, invalidateOnRefresh: true } });
+      if (p.matches("#head")) gsap.fromTo(bg, { clipPath: open }, { clipPath: shut, ease: "none", immediateRender: false, scrollTrigger: { trigger: p, start: "bottom 72%", end: "bottom 14%", scrub: true, invalidateOnRefresh: true } });
+    });
+  }
+
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();
