@@ -59,6 +59,16 @@
     const rec = $("#h-rec"), result = $("#h-result"), approve = $("#h-approve"), dot = $(".wire__dot");
     const chips = $$(".chip"), routeBtns = $$(".route", rec);
     let tl, current = "ceiling";
+    const pick = $(".picker"), ind = $(".picker__ind");
+    const place = (still) => {
+      const c = $(".chip[aria-pressed=\"true\"]", pick);
+      if (!c) return;
+      if (still) ind.style.transition = "none";
+      ind.style.translate = `${c.offsetLeft}px 0`; ind.style.width = `${c.offsetWidth}px`;
+      if (still) { ind.offsetWidth; ind.style.transition = ""; }
+    };
+    pick.classList.add("has-ind");
+    addEventListener("resize", () => place(true));
 
     const fill = (k) => {
       const s = SAMPLES[k];
@@ -75,13 +85,13 @@
       note.textContent = s.note;
       tags.innerHTML = s.tags.map(tagHTML).join("");
       routeBtns.forEach((b) => b.setAttribute("aria-pressed", String(s.routes.includes(b.dataset.route))));
-      result.textContent = ""; approve.disabled = false; approve.textContent = "Approve";
+      result.textContent = ""; approve.disabled = false; approve.textContent = "Approve"; rec.classList.remove("is-approved");
     };
 
     const play = (k) => {
       current = k;
       chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.sample === k)));
-      fill(k);
+      fill(k); place();
       if (!move) return;
       tl && tl.kill();
       const wire = dot.parentElement, flat = !matchMedia("(max-width: 640px)").matches;
@@ -90,7 +100,8 @@
         .fromTo("#h-bubble", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: EASE }, 0)
         .fromTo(dot, { x: 0, y: 0, opacity: 1 }, { x: flat ? wire.clientWidth - 8 : 0, y: flat ? 0 : wire.clientHeight - 8, duration: 0.55, ease: "power2.inOut" }, 0.2)
         .fromTo(parts, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: EASE, stagger: 0.07 }, 0.55)
-        .to(dot, { opacity: 0, duration: 0.2 }, 0.75);
+        .to(dot, { opacity: 0, duration: 0.2 }, 0.75)
+        .from("#h-tags .tag", { opacity: 0, y: 4, duration: 0.3, ease: EASE, stagger: 0.06 }, 0.95);
     };
 
     chips.forEach((c) => c.addEventListener("click", () => c.dataset.sample !== current || approve.disabled ? play(c.dataset.sample) : null));
@@ -101,9 +112,11 @@
     approve.addEventListener("click", () => {
       const on = routeBtns.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.route);
       result.innerHTML = `${ICON("i-check")}${outcome(on)}`;
-      approve.disabled = true; approve.textContent = "Approved";
+      approve.disabled = true; approve.innerHTML = `${ICON("i-check")}Approved`; rec.classList.add("is-approved");
       if (move) gsap.fromTo(result, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.4, ease: EASE });
     });
+    document.fonts && document.fonts.ready.then(() => place(true));
+    place(true);
     return { play };
   })();
 
@@ -246,6 +259,36 @@
   })();
 
 
+  /* ---------- header menu on small screens ---------- */
+  (() => {
+    const btn = $(".top__menu"), menu = $("#menu");
+    const set = (o) => { btn.setAttribute("aria-expanded", String(o)); menu.classList.toggle("is-open", o); };
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("is-open")) { set(false); btn.focus(); } });
+    document.addEventListener("click", (e) => { if (!e.target.closest(".top")) set(false); });
+    matchMedia("(min-width: 861px)").addEventListener("change", (e) => e.matches && set(false));
+  })();
+
+  /* ---------- copy the contact address ---------- */
+  (() => {
+    const b = $("#copy"), s = $("#copy-s"); let t;
+    const show = (text, say) => { b.textContent = text; s.textContent = say; clearTimeout(t); t = setTimeout(() => { b.textContent = "Copy the email address"; }, 2200); };
+    b.addEventListener("click", () => {
+      show("Copied", "Email address copied");
+      (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.email) : Promise.reject()).catch(() => show(b.dataset.email, b.dataset.email));
+    });
+  })();
+
+  /* ---------- plan rooms light their label under the pointer ---------- */
+  $$(".sheet .room").forEach((r) => {
+    const l = $(`.sheet .rl text[data-r="${r.dataset.r}"]`);
+    if (!l) return;
+    r.addEventListener("pointerenter", () => l.classList.add("hot"));
+    r.addEventListener("pointerleave", () => l.classList.remove("hot"));
+  });
+  if (!move) $(".sheet .rp").remove();
+
   if (!hasG) { document.documentElement.classList.add("still"); return; }
 
   const css = (v, el = document.documentElement) => getComputedStyle(el).getPropertyValue(v).trim();
@@ -282,7 +325,38 @@
       .to(".sheet .ot", { opacity: 1, duration: 0.2, ease: "none" }, 3.25)
       .to("#ot-clip-r", { attr: { width: 338 }, duration: 0.9, ease: EASE }, 3.3)
       .fromTo(".sheet .tg", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE }, 3.9)
-      .fromTo(".sheet .sug", { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.6, ease: EASE }, 4.15);
+      .fromTo(".sheet .sug", { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.6, ease: EASE }, 4.15)
+      .to(".sheet .rp", { opacity: 1, duration: 0.4, ease: "power1.out" }, 5);
+    const rp = $(".sheet .rp"), again = () => P.restart();
+    rp.addEventListener("click", again);
+    rp.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); again(); } });
+
+    /* now and then the green cell asks for a look; it waits a while and repeats rarely */
+    const blink = gsap.timeline({ repeat: -1, repeatDelay: 6.5, delay: 6.5 })
+      .to(".hero .stop", { scale: 1.6, duration: 0.26, ease: "power2.out" })
+      .to(".hero .stop", { scale: 1, duration: 0.55, ease: "power3.inOut" });
+    ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: (s) => (s.isActive ? blink.play() : blink.pause()) });
+
+    /* fine pointers only: the drafting grid lights up under the cursor, and the main buttons lean in a little */
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      const hh = $(".hero"), hs = $(".hero__spot"), p = { x: 0, y: 0 };
+      const apply = () => { hs.style.setProperty("--mx", `${p.x}px`); hs.style.setProperty("--my", `${p.y}px`); };
+      const qx = gsap.quickTo(p, "x", { duration: 0.5, ease: "power3", onUpdate: apply }), qy = gsap.quickTo(p, "y", { duration: 0.5, ease: "power3", onUpdate: apply });
+      hh.addEventListener("pointermove", (e) => {
+        const r = hh.getBoundingClientRect();
+        if (!hh.classList.contains("is-aware")) { p.x = e.clientX - r.left; p.y = e.clientY - r.top; }
+        qx(e.clientX - r.left); qy(e.clientY - r.top); hh.classList.add("is-aware");
+      });
+      hh.addEventListener("pointerleave", () => hh.classList.remove("is-aware"));
+      $$(".hero .btn--primary, .top .btn--primary, #cta").forEach((b) => {
+        const tx = gsap.quickTo(b, "--tx", { duration: 0.5, ease: "power3" }), ty = gsap.quickTo(b, "--ty", { duration: 0.5, ease: "power3" });
+        b.addEventListener("pointermove", (e) => {
+          const r = b.getBoundingClientRect();
+          tx(Math.max(-6, Math.min(6, (e.clientX - r.left - r.width / 2) * 0.14))); ty(Math.max(-4, Math.min(4, (e.clientY - r.top - r.height / 2) * 0.18)));
+        });
+        b.addEventListener("pointerleave", () => { tx(0); ty(0); });
+      });
+    }
   } else {
     gsap.set("[data-hero-in]", { clearProps: "all" });
   }
@@ -302,7 +376,12 @@
     gsap.from("#ex-rows .row", { opacity: 0, y: 10, duration: 0.6, ease: EASE, stagger: 0.09, scrollTrigger: { trigger: "#ex-rows", start: "top 85%", once: true } });
 
     /* header takes the dark palette while it sits over a dark section */
-    $$(".on-dark").forEach((d) => ScrollTrigger.create({ trigger: d, start: "top 32px", end: "bottom 32px", toggleClass: { targets: ".top", className: "on-dark" } }));
+    /* the closing section and the footer are one dark block, so they share one trigger */
+    $$(".on-dark").filter((d) => !d.matches(".foot")).forEach((d) => {
+      const end = d.matches(".close") ? { endTrigger: ".foot" } : {};
+      ScrollTrigger.create({ trigger: d, ...end, start: "top 32px", end: "bottom 32px", toggleClass: { targets: ".top", className: "on-dark" } });
+      ScrollTrigger.create({ trigger: d, ...end, start: "top bottom-=40", end: "bottom bottom-=40", toggleClass: { targets: ".hud", className: "on-dark" } });
+    });
 
     /* header: a hairline that fills as the page is read */
     gsap.to(".top__prog", { scaleX: 1, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.3 } });
@@ -351,6 +430,7 @@
     opacity: 0, scale: 0.55, ease: "power2.out", stagger: { each: 0.012, from: "random" },
   });
 
+  const ticks = $$(".rail i");
   gsap.matchMedia().add({ pinned: "(prefers-reduced-motion: no-preference) and (min-width: 901px)", flat: "(prefers-reduced-motion: no-preference) and (max-width: 900px)" }, (ctx) => {
     if (ctx.conditions.flat) {
       gsap.from(tiles, { ...from(), duration: 1.1, ease: EASE, scrollTrigger: { trigger: stage, start: "top 80%", once: true } });
@@ -360,7 +440,10 @@
     const ink = css("--ink", sec), green = css("--scrub", sec);
     const tl = gsap.timeline({
       defaults: { ease: "none" },
-      scrollTrigger: { trigger: ".moment__pin", start: "top top", end: "+=320%", pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true },
+      scrollTrigger: {
+        trigger: ".moment__pin", start: "top top", end: "+=320%", pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 1,
+        onUpdate: (self) => { const t = self.progress * self.animation.duration(), n = t < 0.95 ? 0 : t < 1.95 ? 1 : 2; ticks.forEach((x, i) => x.classList.toggle("on", i <= n)); },
+      },
     });
     tl.from(tiles, { ...from(), duration: 0.9 }, 0)
       .to(beats[0], { autoAlpha: 0, y: -18, duration: 0.25 }, 0.95)
@@ -379,6 +462,26 @@
       .to({}, { duration: 0.5 });
     return () => sec.classList.remove("is-pinned");
   });
+
+  /* which section you are in: the nav underline stays, and the sheet label names it */
+  $$(".top__nav a").forEach((a) => {
+    const s = $(a.getAttribute("href"));
+    if (!s) return;
+    ScrollTrigger.create({ trigger: s, start: "top 45%", end: "bottom 45%", onToggle: (self) => $$(`a[href="${a.getAttribute("href")}"]`, $(".top")).forEach((x) => (self.isActive ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"))) });
+  });
+  const hud = $(".hud"), hn = $(".hud__n"), ht = $(".hud__t span"), sheets = $$("[data-sheet]");
+  sheets.forEach((s, i) => ScrollTrigger.create({
+    trigger: s, start: "top 55%", end: "bottom 55%",
+    onToggle: (self) => {
+      if (!self.isActive) return;
+      hud.classList.toggle("is-on", i > 0);
+      hn.textContent = `Sheet ${i + 1} of ${sheets.length}`;
+      const name = s.dataset.sheet;
+      if (ht.textContent === name) return;
+      ht.textContent = name;
+      if (move) gsap.fromTo(ht, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.3, ease: EASE, overwrite: true });
+    },
+  }));
 
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();

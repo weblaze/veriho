@@ -94,14 +94,22 @@
       <a href="#needs">What you need</a>
     </nav>
     <a class="btn btn--primary btn--small" href="#contact" data-keep>Book a walkthrough</a>
+    <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
   </div>
+  <nav class="menu" id="menu" aria-label="Menu">
+    <a href="#how">How it works</a>
+    <a href="#planner">Planner</a>
+    <a href="#report">Reports</a>
+    <a href="#needs">What you need</a>
+  </nav>
   <span class="top__prog" aria-hidden="true"></span>
 </header>
 
 <main id="main">
 
 <!-- 1. Opening -->
-<section class="hero" aria-labelledby="hero-h">
+<section class="hero" aria-labelledby="hero-h" data-sheet="Opening">
+  <div class="hero__spot" aria-hidden="true"></div>
   <div class="wrap hero__in">
     <h1 class="h1 hero__h" id="hero-h"><span class="w"><span class="wi">A</span></span> <span class="w"><span class="wi">photo</span></span> <span class="w"><span class="wi">from</span></span> <span class="w"><span class="wi">site</span></span> <span class="w"><span class="wi">reaches</span></span> <span class="w"><span class="wi">the</span></span> <span class="w"><span class="wi">right</span></span> <span class="w"><span class="wi">person<i class="stop" aria-hidden="true"></i><span class="vh">.</span></span></span></h1>
     <div class="hero__row">
@@ -154,9 +162,9 @@
 
         <!-- room labels -->
         <g class="rl" data-p>
-          <text x="52" y="160">Reception</text><text x="312" y="160">Consult 1</text><text x="492" y="160">Consult 2</text><text x="672" y="160">Lab</text><text id="ot-l" x="912" y="160">OT</text>
+          <text data-r="reception" x="52" y="160">Reception</text><text data-r="c1" x="312" y="160">Consult 1</text><text data-r="c2" x="492" y="160">Consult 2</text><text data-r="lab" x="672" y="160">Lab</text><text data-r="ot" id="ot-l" x="912" y="160">OT</text>
           <text x="60" y="205">Corridor</text>
-          <text x="52" y="334">Recovery</text><text x="432" y="334">Store</text><text x="652" y="334">Procedure</text><text x="912" y="334">Staff</text>
+          <text data-r="recovery" x="52" y="334">Recovery</text><text data-r="store" x="432" y="334">Store</text><text data-r="procedure" x="652" y="334">Procedure</text><text data-r="staff" x="912" y="334">Staff</text>
         </g>
 
         <!-- the photo lands in its room -->
@@ -191,13 +199,22 @@
           <path d="M40 404H300V460H40Z"/><path d="M40 432H300"/>
           <text x="52" y="422">Sample clinic · Floor 1</text><text x="52" y="450">Sample drawing · not to scale</text>
         </g>
+
+        <!-- rooms answer the pointer; replay sits in the title block row -->
+        <g class="rooms" aria-hidden="true">
+          <rect class="room" data-r="reception" x="40" y="40" width="260" height="130"/><rect class="room" data-r="c1" x="300" y="40" width="180" height="130"/><rect class="room" data-r="c2" x="480" y="40" width="180" height="130"/><rect class="room" data-r="lab" x="660" y="40" width="240" height="130"/><rect class="room" data-r="ot" x="900" y="40" width="340" height="130"/>
+          <rect class="room" data-r="recovery" x="40" y="230" width="380" height="110"/><rect class="room" data-r="store" x="420" y="230" width="220" height="110"/><rect class="room" data-r="procedure" x="640" y="230" width="260" height="110"/><rect class="room" data-r="staff" x="900" y="230" width="340" height="110"/>
+        </g>
+        <g class="rp" data-p role="button" tabindex="0" aria-label="Replay the drawing">
+          <rect x="320" y="420" width="96" height="28" rx="2"/><path d="M336 434a6 6 0 1 0 2-4.4M338 426v4h4"/><text x="352" y="438">Replay</text>
+        </g>
       </svg>
     </figure>
   </div>
 </section>
 
 <!-- 1b. Try it -->
-<section class="sec try wrap" id="demo" aria-labelledby="try-h">
+<section class="sec try wrap" id="demo" data-sheet="Try it" aria-labelledby="try-h">
   <div class="try__head">
     <h2 class="h2" id="try-h" data-reveal>Send one. See it filed.</h2>
     <p class="body" data-reveal>Pick a sample message, change who it goes to, then approve it.</p>
@@ -205,6 +222,7 @@
 
   <div class="work">
     <div class="picker" role="group" aria-label="Choose a sample message">
+      <span class="picker__ind" aria-hidden="true"></span>
       <button class="chip" type="button" aria-pressed="true" data-sample="ceiling">Ceiling photo</button>
       <button class="chip" type="button" aria-pressed="false" data-sample="glass">Glass delivery</button>
       <button class="chip" type="button" aria-pressed="false" data-sample="voice">Hindi voice note</button>
@@ -259,7 +277,7 @@
 </section>
 
 <!-- 2. Supervisors -->
-<section class="sec sup wrap" id="supervisor" aria-labelledby="sup-h">
+<section class="sec sup wrap" id="supervisor" data-sheet="Supervisors" aria-labelledby="sup-h">
   <div class="sup__text">
     <h2 class="h2" id="sup-h" data-reveal>Supervisors only send. There is nothing to learn.</h2>
     <p data-reveal class="body">They already use WhatsApp, so VeriHO lives there. A supervisor sends what they would send anyway.</p>
@@ -294,7 +312,7 @@
 </section>
 
 <!-- 3. The big moment -->
-<section class="moment on-dark" id="how" aria-labelledby="moment-h">
+<section class="moment on-dark" id="how" data-sheet="How it works" aria-labelledby="moment-h">
   <div class="moment__pin">
     <div class="moment__in wrap">
       <div class="moment__words">
@@ -304,6 +322,7 @@
           <li class="beat">Each one is filed to its project, with the time and place on it.</li>
           <li class="beat">Only the exception speaks.</li>
         </ol>
+        <div class="rail" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
       <div class="stage" aria-hidden="true">
         <div class="sites">
@@ -323,7 +342,7 @@
 </section>
 
 <!-- 4. Coordinator -->
-<section class="sec conf wrap" id="confirm" aria-labelledby="conf-h">
+<section class="sec conf wrap" id="confirm" data-sheet="Review" aria-labelledby="conf-h">
   <div class="conf__text">
     <h2 class="h2" id="conf-h" data-reveal>Nothing reaches the doctor until the coordinator says so.</h2>
     <p data-reveal class="body">Each update is one card: the photo, a one-line note, tags, and who VeriHO suggests. Change a suggestion in one tap. Approve sends it on. Hold keeps it back.</p>
@@ -343,7 +362,7 @@
 </section>
 
 <!-- 5. Planner -->
-<section class="band band--sunken" id="planner" aria-labelledby="plan-h"><div class="sec plan wrap">
+<section class="band band--sunken" id="planner" data-sheet="Planner" aria-labelledby="plan-h"><div class="sec plan wrap">
   <div class="plan__text">
     <h2 class="h2" id="plan-h" data-reveal>Order dates, counted back for you.</h2>
     <p data-reveal class="body">When an order comes in, the coordinator picks a template. VeriHO builds the tasks and the materials list. For each material it counts back from the day it must be on site to the day it must be ordered.</p>
@@ -371,7 +390,7 @@
 </div></section>
 
 <!-- 6. The head -->
-<section class="band on-dark" id="head" aria-labelledby="head-h"><div class="sec head wrap">
+<section class="band on-dark" id="head" data-sheet="The head" aria-labelledby="head-h"><div class="sec head wrap">
   <div class="head__text">
     <h2 class="h2" id="head-h" data-reveal>A quiet screen when nothing is wrong.</h2>
     <p data-reveal class="body">The head sees only what needs a person: an order that is late, a site that sent nothing today, an issue, a decision waiting. Sites that are fine fold into one line.</p>
@@ -408,7 +427,7 @@
 </div></section>
 
 <!-- 7. The doctor -->
-<section class="sec doc wrap" id="report" aria-labelledby="doc-h">
+<section class="sec doc wrap" id="report" data-sheet="Report" aria-labelledby="doc-h">
   <div class="doc__text">
     <h2 class="h2" id="doc-h" data-reveal>The doctor gets one link each evening.</h2>
     <p data-reveal class="body">At about 9 pm, the doctor gets a link on WhatsApp. It opens on today, with no login. It shows the updates the coordinator approved, which day the build is on, and anything waiting for a decision.</p>
@@ -454,7 +473,7 @@
 </section>
 
 <!-- 8. What you need -->
-<section class="sec needs wrap" id="needs" aria-labelledby="needs-h">
+<section class="sec needs wrap" id="needs" data-sheet="What you need" aria-labelledby="needs-h">
   <h2 class="h2" id="needs-h" data-reveal>What you need to start.</h2>
   <dl class="reqs" data-reveal>
     <div class="req"><dt>Phones</dt><dd>Supervisors, procurement and the doctor use WhatsApp. Nobody installs an app.</dd></div>
@@ -466,16 +485,22 @@
 </section>
 
 <!-- 9. Close -->
-<section class="close on-dark" id="contact" aria-labelledby="close-h">
+<section class="close on-dark" id="contact" data-sheet="Contact" aria-labelledby="close-h">
   <div class="wrap close__in">
     <h2 class="h1 close__h" id="close-h" data-split>See it on your own sites.</h2>
     <div class="close__side"><div class="close__grid" aria-hidden="true"><i></i><i></i><i class="g"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <p class="lede" data-reveal>Book a walkthrough and we will show VeriHO with a project like yours.</p>
-      <a class="btn btn--primary" data-reveal id="cta" href="mailto:veriart.tec@gmail.com?subject=VeriHO%20walkthrough">Book a walkthrough</a>
+      <div class="actions" data-reveal>
+        <a class="btn btn--primary" id="cta" href="mailto:veriart.tec@gmail.com?subject=VeriHO%20walkthrough">Book a walkthrough</a>
+        <button class="link link--btn" type="button" id="copy" data-email="veriart.tec@gmail.com">Copy the email address</button>
+      </div>
+      <p class="vh" id="copy-s" role="status"></p>
     </div>
   </div>
 </section>
 </main>
+
+<div class="hud" aria-hidden="true"><span class="hud__n"></span><span class="hud__t"><span></span></span></div>
 
 <footer class="foot on-dark">
   <div class="wrap foot__in">
