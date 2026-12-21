@@ -289,9 +289,33 @@
   });
   if (!move) $(".sheet .rp").remove();
 
+  /* ---------- header hairline once you scroll, and the thread down the left edge ---------- */
+  (() => {
+    const top = $(".top"), th = $(".thread"), dot = $(".thread b");
+    const upd = () => {
+      const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, scrollY / max) : 0;
+      top.classList.toggle("is-stuck", scrollY > 8);
+      th.style.setProperty("--p", `${p * 100}%`); dot.style.top = `calc(${p * 100}% - ${p * 6}px)`;
+    };
+    addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
+  })();
+
   if (!hasG) { document.documentElement.classList.add("still"); return; }
 
   const css = (v, el = document.documentElement) => getComputedStyle(el).getPropertyValue(v).trim();
+
+  /* ---------- smooth scroll: the page glides, and ScrollTrigger follows it ---------- */
+  let lenis = null;
+  if (move && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 0.9 });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
+      const to = $(a.getAttribute("href"));
+      if (to) { e.preventDefault(); lenis.scrollTo(to, { offset: -56, duration: 1.3 }); }
+    }));
+  }
 
   /* ---------- masked words: each heading's words rise out of their own line ---------- */
   $$("[data-split]").forEach((h) => {
@@ -309,7 +333,8 @@
       .fromTo("[data-hero-in]", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 }, 0.35);
 
     /* the drawing: walls first, then the rest, then a message travels in and is filed on its room */
-    const P = gsap.timeline({ defaults: { ease: "power2.inOut" }, delay: 0.5 });
+    const P = gsap.timeline({ defaults: { ease: "power2.inOut" }, paused: true });
+    ScrollTrigger.create({ trigger: ".sheet", start: "top 72%", once: true, onEnter: () => P.play() });
     P.to(".sheet .wall", { strokeDashoffset: 0, duration: 1.7 }, 0)
       .to(".sheet .part", { strokeDashoffset: 0, duration: 1.4 }, 0.25)
       .to(".sheet .door", { strokeDashoffset: 0, duration: 0.9, ease: "power1.out" }, 0.85)
@@ -330,19 +355,6 @@
     const rp = $(".sheet .rp"), again = () => P.restart();
     rp.addEventListener("click", again);
     rp.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); again(); } });
-
-    /* fine pointers only: the drafting grid lights up under the cursor */
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      const hh = $(".hero"), hs = $(".hero__spot"), p = { x: 0, y: 0 };
-      const apply = () => { hs.style.setProperty("--mx", `${p.x}px`); hs.style.setProperty("--my", `${p.y}px`); };
-      const qx = gsap.quickTo(p, "x", { duration: 0.5, ease: "power3", onUpdate: apply }), qy = gsap.quickTo(p, "y", { duration: 0.5, ease: "power3", onUpdate: apply });
-      hh.addEventListener("pointermove", (e) => {
-        const r = hh.getBoundingClientRect();
-        if (!hh.classList.contains("is-aware")) { p.x = e.clientX - r.left; p.y = e.clientY - r.top; }
-        qx(e.clientX - r.left); qy(e.clientY - r.top); hh.classList.add("is-aware");
-      });
-      hh.addEventListener("pointerleave", () => hh.classList.remove("is-aware"));
-    }
   } else {
     gsap.set("[data-hero-in]", { clearProps: "all" });
   }
@@ -366,11 +378,18 @@
     $$(".on-dark").filter((d) => !d.matches(".foot")).forEach((d) => {
       const end = d.matches(".close") ? { endTrigger: ".foot" } : {};
       ScrollTrigger.create({ trigger: d, ...end, start: "top 32px", end: "bottom 32px", toggleClass: { targets: ".top", className: "on-dark" } });
-      ScrollTrigger.create({ trigger: d, ...end, start: "top bottom-=40", end: "bottom bottom-=40", toggleClass: { targets: ".hud", className: "on-dark" } });
     });
 
-    /* header: a hairline that fills as the page is read */
-    gsap.to(".top__prog", { scaleX: 1, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.3 } });
+    /* the statement lights up word by word as it is read */
+    const mf = $("[data-mf]");
+    const split = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType !== 3) return split(n);
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((p) => { if (!p) return; if (/^\s+$/.test(p)) f.append(p); else f.append(Object.assign(document.createElement("span"), { className: "mw", textContent: p })); });
+      n.replaceWith(f);
+    });
+    split(mf);
+    gsap.fromTo($$(".mw", mf), { opacity: 0.16 }, { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: mf, start: "top 78%", end: "bottom 55%", scrub: 0.4 } });
 
     /* the supervisor's chat: sent, answered, played, answered */
     const msgs = $$(".phone__body .msg"), bars = $$(".msg--voice .wave i");
@@ -455,16 +474,5 @@
     const s = $(a.getAttribute("href"));
     if (s) ScrollTrigger.create({ trigger: s, start: "top 45%", end: "bottom 45%", onToggle: (self) => navLinks.filter((x) => x.hash === a.hash).forEach((x) => (self.isActive ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"))) });
   });
-  const hud = $(".hud"), hn = $(".hud__n"), ht = $(".hud__t"), sheets = $$("[data-sheet]");
-  sheets.forEach((s, i) => ScrollTrigger.create({
-    trigger: s, start: "top 55%", end: "bottom 55%",
-    onToggle: (self) => {
-      if (!self.isActive) return;
-      hud.classList.toggle("is-on", i > 0);
-      hn.textContent = `Sheet ${i + 1} of ${sheets.length}`;
-      ht.textContent = s.dataset.sheet;
-    },
-  }));
-
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
 })();
