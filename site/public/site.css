@@ -428,7 +428,7 @@ a { color: inherit; }
 /* hero: the grid lights up under the pointer */
 .hero__spot { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s var(--ease);
   background-image: linear-gradient(to right, var(--scrub) 1px, transparent 1px), linear-gradient(to bottom, var(--scrub) 1px, transparent 1px); background-size: 96px 96px; background-position: center top;
-  -webkit-mask-image: radial-gradient(220px circle at var(--mx, 50%) var(--my, 40%), rgba(0,0,0,.55), transparent 70%); mask-image: radial-gradient(220px circle at var(--mx, 50%) var(--my, 40%), rgba(0,0,0,.55), transparent 70%); }
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 40%), rgba(0,0,0,.9), transparent 70%); mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 40%), rgba(0,0,0,.9), transparent 70%); }
 .hero.is-aware .hero__spot { opacity: .7; }
 @media (hover: none), (pointer: coarse) { .hero__spot { display: none; } }
 
