@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // veriho.in landing page: static files only. Lives in the VeriART Cloudflare account, next to the zone.
+  "name": "veriho-site",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "veriho.in", "custom_domain": true },
+    { "pattern": "www.veriho.in", "custom_domain": true }
+  ]
+}

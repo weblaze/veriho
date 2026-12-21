@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriHO: a photo from site reaches the right person</title>
+<meta name="description" content="VeriHO is the operations system for clinic fit-out contractors. Supervisors send a photo or a voice note on WhatsApp. VeriHO files it to the project and suggests who needs it.">
+<meta name="theme-color" content="#f6f7f6">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://veriho.in/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VeriHO">
+<meta property="og:title" content="VeriHO: a photo from site reaches the right person">
+<meta property="og:description" content="Supervisors send a photo or a voice note on WhatsApp. VeriHO files it to the project and suggests who needs it.">
+<meta property="og:url" content="https://veriho.in/">
+<meta property="og:image" content="https://veriho.in/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+
+<!-- Shared drawings: sample site photos and icons. Every photo is a labelled sample drawing. -->
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="tile40" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#b7aea0"/>
+      <rect x="2" y="2" width="36" height="36" fill="#ddd6ca"/>
+    </pattern>
+    <clipPath id="laid"><polygon points="0,0 250,0 250,60 190,60 190,140 230,140 230,210 170,210 170,300 0,300"/></clipPath>
+  </defs>
+
+  <symbol id="ph-ceiling" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#f1f4f4"/>
+    <g fill="#c3cbcc">
+      <rect x="3" y="3" width="44" height="44"/><rect x="53" y="3" width="44" height="44"/><rect x="103" y="3" width="44" height="44"/><rect x="153" y="3" width="44" height="44"/><rect x="203" y="3" width="44" height="44"/><rect x="253" y="3" width="44" height="44"/><rect x="303" y="3" width="44" height="44"/><rect x="353" y="3" width="44" height="44"/>
+      <rect x="3" y="53" width="44" height="44"/><rect x="103" y="53" width="44" height="44"/><rect x="153" y="53" width="44" height="44"/><rect x="203" y="53" width="44" height="44"/><rect x="253" y="53" width="44" height="44"/><rect x="303" y="53" width="44" height="44"/><rect x="353" y="53" width="44" height="44"/>
+      <rect x="3" y="103" width="44" height="44"/><rect x="53" y="103" width="44" height="44"/><rect x="103" y="103" width="44" height="44"/><rect x="153" y="103" width="44" height="44"/><rect x="203" y="103" width="44" height="44"/><rect x="253" y="103" width="44" height="44"/><rect x="303" y="103" width="44" height="44"/><rect x="353" y="103" width="44" height="44"/>
+      <rect x="3" y="153" width="44" height="44"/><rect x="53" y="153" width="44" height="44"/><rect x="103" y="153" width="44" height="44"/><rect x="153" y="153" width="44" height="44"/><rect x="203" y="153" width="44" height="44"/><rect x="253" y="153" width="44" height="44"/>
+      <rect x="3" y="203" width="44" height="44"/><rect x="53" y="203" width="44" height="44"/><rect x="103" y="203" width="44" height="44"/><rect x="153" y="203" width="44" height="44"/><rect x="203" y="203" width="44" height="44"/>
+      <rect x="3" y="253" width="44" height="44"/><rect x="53" y="253" width="44" height="44"/><rect x="103" y="253" width="44" height="44"/><rect x="153" y="253" width="44" height="44"/>
+    </g>
+    <rect x="53" y="53" width="44" height="44" fill="#f7f9f0"/><rect x="253" y="103" width="44" height="44" fill="#f7f9f0"/>
+    <rect x="203" y="53" width="44" height="44" fill="#f7f9f0" opacity="0"/>
+    <rect x="253" y="153" width="144" height="144" fill="#46505a"/>
+    <rect x="203" y="203" width="44" height="94" fill="#46505a"/>
+    <rect x="260" y="200" width="130" height="26" fill="#8e9aa1"/>
+    <path d="M262 260h120M262 274h120" stroke="#2c343b" stroke-width="3"/>
+    <path d="M300 160v34M330 160v34M358 160v34" stroke="#1d2328" stroke-width="3"/>
+  </symbol>
+
+  <symbol id="ph-glass" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#d3cfc6"/>
+    <rect y="226" width="400" height="74" fill="#8d928e"/>
+    <polygon points="50,230 112,230 134,44 72,44" fill="#a9cfcc" fill-opacity=".85" stroke="#5f807d" stroke-width="2"/>
+    <polygon points="118,230 180,230 202,44 140,44" fill="#a9cfcc" fill-opacity=".85" stroke="#5f807d" stroke-width="2"/>
+    <polygon points="186,230 248,230 270,44 208,44" fill="#a9cfcc" fill-opacity=".85" stroke="#5f807d" stroke-width="2"/>
+    <polygon points="254,230 316,230 338,44 276,44" fill="#a9cfcc" fill-opacity=".85" stroke="#5f807d" stroke-width="2"/>
+    <path d="M148 230l8-74-12-44 22-68M212 230l4-60 14-36-6-90" fill="none" stroke="#24302f" stroke-width="2.4"/>
+    <path d="M82 200l10-110M150 200l10-110M218 200l10-110M286 200l10-110" stroke="#e6f4f2" stroke-width="3" stroke-opacity=".7"/>
+    <rect x="36" y="230" width="318" height="12" fill="#8a6a45"/>
+    <polygon points="320,252 338,262 316,266" fill="#a9cfcc" stroke="#5f807d"/><polygon points="346,270 362,266 352,282" fill="#a9cfcc" stroke="#5f807d"/>
+  </symbol>
+
+  <symbol id="ph-tiles" viewBox="0 0 400 300">
+    <rect width="400" height="300" fill="#a4a39e"/>
+    <path d="M0 0H400V300H0Z" fill="#9a9994"/>
+    <g clip-path="url(#laid)"><rect width="400" height="300" fill="url(#tile40)"/></g>
+    <rect x="290" y="206" width="52" height="46" fill="#3e6f8e" stroke="#26485c" stroke-width="2"/>
+    <rect x="290" y="206" width="52" height="10" fill="#26485c"/>
+    <path d="M318 160l44-30" stroke="#5a5d5c" stroke-width="6"/><rect x="352" y="116" width="34" height="14" fill="#7d8386" transform="rotate(-34 369 123)"/>
+  </symbol>
+
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4l9 16H3zM12 10v4.5M12 17.2v.1" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.75"/></symbol>
+  <symbol id="mark" viewBox="0 0 32 32"><g class="mark__cells"><rect x="0" y="0" width="8" height="8" rx="1"/><rect x="12" y="0" width="8" height="8" rx="1"/><rect x="0" y="12" width="8" height="8" rx="1"/><rect x="12" y="12" width="8" height="8" rx="1"/><rect x="24" y="12" width="8" height="8" rx="1"/><rect x="0" y="24" width="8" height="8" rx="1"/><rect x="12" y="24" width="8" height="8" rx="1"/><rect x="24" y="24" width="8" height="8" rx="1"/></g><rect class="mark__one" x="24" y="0" width="8" height="8" rx="1"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="/" rel="home" aria-label="VeriHO home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="brand__name">VeriHO</span>
+    </a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#planner">Planner</a>
+      <a href="#report">Reports</a>
+      <a href="#needs">What you need</a>
+    </nav>
+    <a class="btn btn--primary btn--small" href="#contact" data-keep>Book a walkthrough</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Opening -->
+<section class="hero wrap" aria-labelledby="hero-h">
+  <div class="hero__text">
+    <h1 class="h1" id="hero-h" data-words>A photo from site reaches the right person.</h1>
+    <p class="lede" data-hero-in>VeriHO is the operations system for clinic fit-out contractors. Supervisors send a photo or a voice note on WhatsApp. VeriHO files it to the project and suggests who needs it. The coordinator confirms in one click.</p>
+    <div class="actions" data-hero-in>
+      <a class="btn btn--primary" href="#contact">Book a walkthrough</a>
+      <a class="link" href="#how">See how it works</a>
+    </div>
+  </div>
+
+  <div class="work" id="demo" data-hero-window>
+    <div class="picker" role="group" aria-label="Choose a sample message">
+      <button class="chip" type="button" aria-pressed="true" data-sample="ceiling">Ceiling photo</button>
+      <button class="chip" type="button" aria-pressed="false" data-sample="glass">Glass delivery</button>
+      <button class="chip" type="button" aria-pressed="false" data-sample="voice">Hindi voice note</button>
+    </div>
+
+    <div class="filing">
+      <div class="side">
+        <p class="side__cap">Supervisor sends on WhatsApp</p>
+        <div class="bubble" id="h-bubble">
+          <div class="bubble__media" id="h-bubble-media">
+            <figure class="photo">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Sample photo: a ceiling grid with some tiles still missing"><use href="#ph-ceiling"/></svg>
+              <figcaption class="stamp">5:37 PM · Site 2 · Floor 1 · OT</figcaption>
+            </figure>
+          </div>
+          <p class="bubble__text" id="h-caption">ceiling grid done OT</p>
+          <p class="bubble__time data" id="h-time">5:37 PM</p>
+        </div>
+      </div>
+
+      <div class="wire" aria-hidden="true"><span class="wire__dot"></span></div>
+
+      <div class="side">
+        <p class="side__cap">VeriHO files it</p>
+        <article class="rec" id="h-rec" aria-live="polite">
+          <div class="rec__media" id="h-rec-media">
+            <figure class="photo">
+              <svg viewBox="0 0 400 300" role="img" aria-label="Sample photo: a ceiling grid with some tiles still missing"><use href="#ph-ceiling"/></svg>
+              <figcaption class="stamp">5:37 PM · Site 2 · Floor 1 · OT</figcaption>
+            </figure>
+          </div>
+          <p class="rec__note" id="h-note">Ceiling grid finished in the OT.</p>
+          <ul class="tags" id="h-tags">
+            <li class="tag tag--trade">Ceiling</li>
+            <li class="tag tag--critical">Critical zone</li>
+          </ul>
+          <div class="routes" role="group" aria-label="Send to">
+            <span class="routes__label">Send to</span>
+            <button class="route" type="button" aria-pressed="true" data-route="doctor">Doctor</button>
+            <button class="route" type="button" aria-pressed="false" data-route="procurement">Procurement</button>
+            <button class="route" type="button" aria-pressed="false" data-route="head">Head</button>
+          </div>
+          <div class="rec__foot">
+            <button class="btn btn--primary" type="button" id="h-approve">Approve</button>
+            <p class="rec__result" id="h-result"></p>
+          </div>
+        </article>
+      </div>
+    </div>
+    <p class="sample">Sample data. Pick a message, change who it goes to, then approve it.</p>
+  </div>
+</section>
+
+<!-- 2. Supervisors -->
+<section class="sec sup wrap" id="supervisor" aria-labelledby="sup-h">
+  <div class="sup__text" data-reveal>
+    <h2 class="h2" id="sup-h">Supervisors only send. There is nothing to learn.</h2>
+    <p class="body">They already use WhatsApp, so VeriHO lives there. A supervisor sends what they would send anyway.</p>
+    <dl class="sends">
+      <div><dt>A photo with a line</dt><dd>VeriHO keeps the photo whole, with the time and place on it.</dd></div>
+      <div><dt>A text</dt><dd>Short and plain is fine.</dd></div>
+      <div><dt>A voice note in Hindi</dt><dd>VeriHO writes it down and puts one clean English line on the record.</dd></div>
+      <div><dt>A location</dt><dd>Shared from WhatsApp like any other message.</dd></div>
+    </dl>
+    <p class="body body--muted">The first time, the office sends a link that opens WhatsApp with the person's code already typed. After that, they just send.</p>
+  </div>
+
+  <div class="phone" aria-label="Sample WhatsApp chat">
+    <div class="phone__bar"><span class="phone__title">VeriHO</span><span class="phone__sub">Sample chat</span></div>
+    <div class="phone__body">
+      <div class="msg msg--out">
+        <figure class="photo photo--chat">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Sample photo: glass panels leaning on a timber beam"><use href="#ph-glass"/></svg>
+          <figcaption class="stamp">11:12 AM · Site 2 · Floor 1</figcaption>
+        </figure>
+        <p>glass aaya, 2 toot gaye</p><span class="msg__t data">11:12 AM</span>
+      </div>
+      <div class="msg msg--in"><p>Got it. Filed to Site 2.</p><span class="msg__t data">11:12 AM</span></div>
+      <div class="msg msg--out msg--voice">
+        <button class="play" type="button" aria-label="Voice note, 7 seconds (sample, does not play)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="data">0:07</span><span class="msg__t data">5:37 PM</span>
+      </div>
+      <div class="msg msg--in"><p>Got it. Filed to Site 2.</p><span class="msg__t data">5:37 PM</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. The big moment -->
+<section class="moment on-dark" id="how" aria-labelledby="moment-h">
+  <div class="moment__pin">
+    <div class="moment__in wrap">
+      <div class="moment__words">
+        <h2 class="h2" id="moment-h">Many photos in. One record per site.</h2>
+        <ol class="beats">
+          <li class="beat">Photos arrive from every site, all day.</li>
+          <li class="beat">Each one is filed to its project, with the time and place on it.</li>
+          <li class="beat">Only the exception speaks.</li>
+        </ol>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="sites">
+          <div class="site"><i class="tile t1"></i><i class="tile t2"></i><b class="site__l data">Site 1</b></div>
+          <div class="site"><i class="tile t2"></i><i class="tile t3"></i><b class="site__l data">Site 2</b></div>
+          <div class="site site--exc"><i class="tile t3"></i><i class="tile t1"></i><b class="site__l data">Site 3</b><span class="site__x">Glass: 2 broken</span></div>
+          <div class="site"><i class="tile t1"></i><i class="tile t3"></i><b class="site__l data">Site 4</b></div>
+          <div class="site"><i class="tile t2"></i><i class="tile t1"></i><b class="site__l data">Site 5</b></div>
+          <div class="site"><i class="tile t3"></i><i class="tile t2"></i><b class="site__l data">Site 6</b></div>
+          <div class="site"><i class="tile t2"></i><i class="tile t1"></i><b class="site__l data">Site 7</b></div>
+          <div class="site"><i class="tile t1"></i><i class="tile t3"></i><b class="site__l data">Site 8</b></div>
+          <div class="site"><i class="tile t3"></i><i class="tile t2"></i><b class="site__l data">Site 9</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Coordinator -->
+<section class="sec conf wrap" id="confirm" aria-labelledby="conf-h">
+  <div class="conf__text" data-reveal>
+    <h2 class="h2" id="conf-h">Nothing reaches the doctor until the coordinator says so.</h2>
+    <p class="body">Each update is one card: the photo, a one-line note, tags, and who VeriHO suggests. Change a suggestion in one tap. Approve sends it on. Hold keeps it back.</p>
+    <p class="body body--muted">VeriHO learns from the coordinator's last reviews, so its suggestions get better. Autopilot stays off until the coordinator switches it on, and a meter shows how often suggestions are accepted unchanged.</p>
+  </div>
+
+  <div class="inbox" id="inbox">
+    <div class="inbox__head">
+      <h3 class="inbox__title">Inbox <span class="data" id="in-count">3 to review</span></h3>
+      <button class="btn btn--quiet btn--small" type="button" id="in-reset">Start again</button>
+    </div>
+    <ul class="cards" id="in-cards"></ul>
+    <p class="inbox__empty" id="in-empty" hidden>Nothing needs you.</p>
+    <p class="inbox__log" id="in-log" aria-live="polite"></p>
+    <p class="sample">Sample data.</p>
+  </div>
+</section>
+
+<!-- 5. Planner -->
+<section class="sec plan wrap" id="planner" aria-labelledby="plan-h">
+  <div class="plan__text" data-reveal>
+    <h2 class="h2" id="plan-h">Order dates, counted back for you.</h2>
+    <p class="body">When an order comes in, the coordinator picks a template. VeriHO builds the tasks and the materials list. For each material it counts back from the day it must be on site to the day it must be ordered.</p>
+    <p class="body">Lead times start as estimates. Once deliveries come in, they become the average of what past deliveries actually took.</p>
+    <p class="body body--muted">Procurement is messaged two days before an order-by date. If nobody acknowledges within a day, the head is told.</p>
+  </div>
+
+  <div class="calc" id="calc">
+    <p class="calc__name">Glass partition panels <span class="calc__s">Sample material</span></p>
+    <div class="calc__fields">
+      <label class="field"><span class="field__l">Needed on site</span><input class="input data" type="date" id="c-need"></label>
+      <label class="field"><span class="field__l">Lead time, days</span><input class="input data" type="number" id="c-lead" min="1" max="120" inputmode="numeric"></label>
+    </div>
+    <input class="range" type="range" id="c-range" min="1" max="120" aria-label="Lead time in days">
+    <div class="calc__out">
+      <p class="calc__big"><span class="calc__by">Order by</span> <span class="data-lg" id="c-order" aria-live="polite">&nbsp;</span></p>
+      <p class="tag" id="c-status"></p>
+    </div>
+    <div class="track" aria-hidden="true">
+      <div class="track__bar"><span class="track__lead" id="c-bar"></span></div>
+      <div class="track__l"><span id="c-l1" class="data">Order</span><span id="c-l2" class="data">On site</span></div>
+    </div>
+    <p class="calc__line" id="c-line"></p>
+  </div>
+</section>
+
+<!-- 6. The head -->
+<section class="sec head wrap" id="head" aria-labelledby="head-h">
+  <div class="head__text" data-reveal>
+    <h2 class="h2" id="head-h">A quiet screen when nothing is wrong.</h2>
+    <p class="body">The head sees only what needs a person: an order that is late, a site that sent nothing today, an issue, a decision waiting. Sites that are fine fold into one line.</p>
+  </div>
+
+  <div class="exc" id="exc">
+    <div class="exc__head"><h3 class="exc__title">Today <span class="data" id="ex-count">3 need you</span></h3></div>
+    <ul class="rows" id="ex-rows">
+      <li class="row" data-id="late">
+        <p class="tag tag--overdue"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-warn"/></svg>Overdue 1 day</p>
+        <div class="row__t"><p class="row__main">Order glass for the OT partition</p><p class="row__sub">Order by 31 Oct · Site 3 · Procurement</p></div>
+        <button class="btn btn--alert btn--small" type="button" data-done="Escalated to the head, 5:41 PM">Escalate</button>
+      </li>
+      <li class="row" data-id="quiet">
+        <p class="tag tag--attn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-warn"/></svg>Quiet</p>
+        <div class="row__t"><p class="row__main">No update from Site 6 today</p><p class="row__sub">Last update yesterday, 4:12 PM · Hema</p></div>
+        <button class="btn btn--quiet btn--small" type="button" data-done="Asked Hema for an update, 5:41 PM">Ask for update</button>
+      </li>
+      <li class="row" data-id="wait">
+        <p class="tag tag--attn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-warn"/></svg>Waiting</p>
+        <div class="row__t"><p class="row__main">2 updates are waiting for review</p><p class="row__sub">Oldest from 2:08 PM · Inbox</p></div>
+        <button class="btn btn--quiet btn--small" type="button" data-done="Opened the inbox, 5:41 PM">Open inbox</button>
+      </li>
+    </ul>
+    <p class="exc__clear" id="ex-clear" hidden>Nothing needs you.</p>
+    <button class="fold" type="button" aria-expanded="false" aria-controls="fold-list" id="fold-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="fold__ic"><use href="#i-check"/></svg>
+      <span class="fold__t">7 sites on track</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="fold__chev"><use href="#i-chev"/></svg>
+    </button>
+    <ul class="fold__list" id="fold-list" hidden></ul>
+    <p class="sample">Sample data.</p>
+  </div>
+</section>
+
+<!-- 7. The doctor -->
+<section class="sec doc wrap" id="report" aria-labelledby="doc-h">
+  <div class="doc__text" data-reveal>
+    <h2 class="h2" id="doc-h">The doctor gets one link each evening.</h2>
+    <p class="body">At about 9 pm, the doctor gets a link on WhatsApp. It opens on today, with no login. It shows the updates the coordinator approved, which day the build is on, and anything waiting for a decision.</p>
+    <p class="body body--muted">Nothing is in it that the coordinator did not approve, unless autopilot has been switched on.</p>
+  </div>
+
+  <div class="phone phone--report" aria-label="Sample doctor report">
+    <div class="phone__bar"><span class="phone__title">Evening report</span><span class="phone__sub">Sample</span></div>
+    <div class="report">
+      <div class="report__day">
+        <p class="report__d"><span class="data-lg">Day 20</span> <span class="data">of 45</span></p>
+        <div class="days" id="days" aria-hidden="true"></div>
+        <p class="report__sub">Sample clinic · Today, 9:00 PM</p>
+      </div>
+      <article class="entry">
+        <figure class="photo">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Sample photo: a ceiling grid with some tiles still missing"><use href="#ph-ceiling"/></svg>
+          <figcaption class="stamp">5:37 PM · Site 2 · Floor 1 · OT</figcaption>
+        </figure>
+        <p class="entry__t">The OT ceiling grid was finished today.</p>
+        <p class="entry__w data">Om · Floor 1 · OT</p>
+      </article>
+      <article class="entry entry--row">
+        <figure class="photo">
+          <svg viewBox="0 0 400 300" role="img" aria-label="Sample photo: floor tiling partly laid"><use href="#ph-tiles"/></svg>
+        </figure>
+        <div>
+          <p class="entry__t">Tiling has started in reception.</p>
+          <p class="entry__w data">3:20 PM · Om · Ground floor</p>
+        </div>
+      </article>
+      <article class="ask" id="ask">
+        <p class="ask__t">A decision is waiting</p>
+        <p class="ask__q">Which ceiling light layout should we use in the consult room?</p>
+        <div class="ask__btns">
+          <button class="btn btn--primary btn--small" type="button" data-ans="Approved, 9:12 PM">Approve</button>
+          <button class="btn btn--quiet btn--small" type="button" data-ans="Change requested, 9:12 PM">Request change</button>
+        </div>
+        <p class="ask__done" id="ask-done" aria-live="polite"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. What you need -->
+<section class="sec needs wrap" id="needs" aria-labelledby="needs-h">
+  <h2 class="h2" id="needs-h" data-reveal>What you need to start.</h2>
+  <dl class="reqs">
+    <div class="req"><dt>Phones</dt><dd>Supervisors, procurement and the doctor use WhatsApp. Nobody installs an app.</dd></div>
+    <div class="req"><dt>A WhatsApp number</dt><dd>VeriHO sends and receives on a WhatsApp Business number registered for your company.</dd></div>
+    <div class="req"><dt>Languages</dt><dd>Hindi and English, in voice or text. The one-line note on each record is in English.</dd></div>
+    <div class="req"><dt>If the AI is down</dt><dd>Simple keyword rules still tag and suggest, so work carries on. Every suggestion can be corrected in one tap.</dd></div>
+    <div class="req"><dt>Your own copy</dt><dd>Each client gets a separate copy at its own address, for example yourcompany.veriho.in. Photos are stored privately.</dd></div>
+  </dl>
+</section>
+
+<!-- 9. Close -->
+<section class="close on-dark" id="contact" aria-labelledby="close-h">
+  <div class="wrap close__in">
+    <h2 class="h1 close__h" id="close-h" data-reveal>See it on your own sites.</h2>
+    <div class="close__side" data-reveal>
+      <p class="lede">Book a walkthrough and we will show VeriHO with a project like yours.</p>
+      <a class="btn btn--primary" id="cta" href="mailto:veriart.tec@gmail.com?subject=VeriHO%20walkthrough">Book a walkthrough</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot on-dark">
+  <div class="wrap foot__in">
+    <a class="brand" href="/" aria-label="VeriHO home">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
+      <span class="brand__name">VeriHO</span>
+    </a>
+    <p class="foot__t">Part of the Veri family, with VeriART.</p>
+    <nav class="foot__nav" aria-label="Legal">
+      <a href="https://tdm.veriho.in/privacy">Privacy</a>
+      <a href="https://tdm.veriho.in/terms">Terms</a>
+      <a href="https://tdm.veriho.in/delete">Data deletion</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/ScrollTrigger.min.js"></script>
+<script src="/site.js"></script>
+</body>
+</html>

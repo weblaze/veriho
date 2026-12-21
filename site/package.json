@@ -1,0 +1,13 @@
+{
+  "name": "veriho-site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "veriho.in landing page: static HTML, CSS, GSAP. Not part of the Next.js app.",
+  "scripts": {
+    "dev": "wrangler dev --port 8788",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.171.0"
+  }
+}
