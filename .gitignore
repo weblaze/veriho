@@ -24,3 +24,8 @@ docs/05-costs.md
 
 # Account details for agents on this machine (repo is public)
 CLAUDE.local.md
+
+# Landing page: generated skill output and local deps
+.taste-skill/
+site/node_modules/
+site/.wrangler/
