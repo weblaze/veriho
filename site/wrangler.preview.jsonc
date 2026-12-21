@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Preview copies of the landing page for comparing passes. No custom domain: each one is reachable
+  // only on its workers.dev URL. Deploy with: npx wrangler deploy -c wrangler.preview.jsonc --name veriho-site-<pass>
+  "name": "veriho-site-preview",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "./public" },
+  "workers_dev": true,
+  "preview_urls": false
+}
