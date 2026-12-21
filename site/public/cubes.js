@@ -35,7 +35,7 @@
   const fromUV = (u, v) => [(u + v) / 2, (v - u) / 2]; /* screen-aligned: u runs left to right, v down the page */
 
   const SITES = [
-    ["Site 1", "ceiling photo", "ceiling, OT", "L"], ["Site 2", "glass delivery", "glazing, corridor", "tower"],
+    ["Site 1", "glass delivery", "glazing, corridor", "L"], ["Site 2", "ceiling photo", "ceiling, OT", "tower"],
     ["Site 3", "voice note", "electrical, lab", "T"], ["Site 4", "floor tiles", "flooring, recovery", "Z"],
     ["Site 5", "door frames", "joinery, consult 1", "plus"], ["Site 6", "wall board", "partition, reception", "stair"],
     ["Site 7", "location pin", "site access", "flat"], ["Site 8", "ceiling photo", "ceiling, consult 2", "L"],
@@ -121,7 +121,7 @@
     const dotW = cfg.hub === "dot" ? [-1.5, -1.5, 5.5] : null; /* the dot the fan hangs from */
     const hot = nodes.find((n) => n.hot);
 
-    let W = 0, H = 0, dpr = 1, P = calm ? 1 : 0, yaw = 0, yawTo = 0, raf = 0, live = true, hubPulse = 0, focus = null, note = null;
+    let W = 0, H = 0, dpr = 1, P = calm ? 1 : 0, yaw = 0, yawTo = 0, raf = 0, live = true, hubPulse = 0, focus = null, note = null, sent = false;
     const ptr = { x: -999, y: -999, on: false }, packets = [];
 
     const size = () => {
@@ -152,6 +152,7 @@
       const t = now / 1000;
       if (!calm) { const r = root.getBoundingClientRect(); P += (clamp((innerHeight - (r.top + r.height / 2)) / (innerHeight * 0.5)) - P) * 0.14; }
       yaw += (yawTo - yaw) * 0.06; K.yaw = yaw;
+      if (mode === "hub" && !calm && !sent && P > 0.97) { sent = true; setTimeout(() => packets.push({ n: nodes[1], t0: performance.now() }), 700); }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       ctx.lineWidth = 0.6; ctx.lineJoin = "round"; ctx.strokeStyle = dark ? "rgba(0,0,0,.4)" : "rgba(70,62,52,.2)";
 
