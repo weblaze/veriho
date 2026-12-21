@@ -197,6 +197,7 @@
     lead.addEventListener("input", () => { range.value = lead.value; update(); });
     range.addEventListener("input", () => { lead.value = range.value; update(); });
     update();
+    if (move) gsap.from(bar, { scaleX: 0, duration: 1.1, ease: EASE, scrollTrigger: { trigger: bar, start: "top 92%", once: true } });
   })();
 
   /* ---------- the head: exceptions first ---------- */
@@ -235,35 +236,113 @@
       done.textContent = b.dataset.ans; btns.forEach((x) => (x.disabled = true));
       if (move) gsap.from(done, { opacity: 0, y: 6, duration: 0.4, ease: EASE });
     }));
-    if (move) gsap.from($$("i", days), { scaleY: 0, duration: 0.5, ease: EASE, stagger: 0.015, scrollTrigger: { trigger: days, start: "top 88%", once: true } });
+    if (move) {
+      const st = { trigger: days, start: "top 88%", once: true };
+      gsap.from($$("i", days), { scaleY: 0, duration: 0.5, ease: EASE, stagger: 0.015, scrollTrigger: st });
+      const n = $("#day-n"), o = { v: 1 };
+      n.textContent = "1";
+      gsap.to(o, { v: 20, duration: 1.2, ease: "power2.out", snap: { v: 1 }, onUpdate: () => (n.textContent = o.v), scrollTrigger: st });
+    }
   })();
+
 
   if (!hasG) { document.documentElement.classList.add("still"); return; }
 
-  /* ---------- entrance: the window first, then the words ---------- */
-  const h1 = $("[data-words]");
-  const words = h1.textContent.trim().split(/\s+/);
-  h1.innerHTML = words.map((w) => `<span class="w">${w}</span>`).join(" ");
+  const css = (v, el = document.documentElement) => getComputedStyle(el).getPropertyValue(v).trim();
+
+  /* ---------- masked words: each heading's words rise out of their own line ---------- */
+  $$("[data-split]").forEach((h) => {
+    h.innerHTML = h.textContent.trim().split(/\s+/).map((w) => `<span class="w"><span class="wi">${w}</span></span>`).join(" ");
+  });
+  /* the stylesheet hides words by translating them; hand that state to GSAP so it owns the transform */
+  if (move) gsap.set($$(".wi"), { y: 0, yPercent: 112 });
+
+  /* ---------- entrance: lead (the words), then support (text, buttons), then the drawing ---------- */
   if (move) {
-    gsap.set(h1, { opacity: 1 });
-    gsap.timeline({ defaults: { ease: EASE } })
-      .fromTo("[data-hero-window]", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9 }, 0)
-      .from($$(".w", h1), { y: 18, opacity: 0, duration: 0.8, stagger: 0.06 }, 0.05)
-      .fromTo("[data-hero-in]", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, 0.3)
-      .add(() => hero.play("ceiling"), 0.45);
+    const E = { ease: EASE };
+    gsap.timeline({ defaults: E })
+      .fromTo(".hero .wi", { yPercent: 112 }, { yPercent: 0, duration: 1, stagger: { amount: 0.42, ease: "power2.out" } }, 0)
+      .fromTo(".hero .stop", { scale: 0 }, { scale: 1, duration: 0.6 }, 0.62)
+      .fromTo("[data-hero-in]", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 }, 0.35);
+
+    /* the drawing: walls first, then the rest, then a message travels in and is filed on its room */
+    const P = gsap.timeline({ defaults: { ease: "power2.inOut" }, delay: 0.5 });
+    P.to(".sheet .wall", { strokeDashoffset: 0, duration: 1.7 }, 0)
+      .to(".sheet .part", { strokeDashoffset: 0, duration: 1.4 }, 0.25)
+      .to(".sheet .door", { strokeDashoffset: 0, duration: 0.9, ease: "power1.out" }, 0.85)
+      .to(".sheet .fx path", { strokeDashoffset: 0, duration: 1, stagger: { amount: 0.6, from: "start" }, ease: "power1.out" }, 0.9)
+      .to(".sheet .ax-g, .sheet .tb", { opacity: 1, duration: 0.9, ease: "power1.out" }, 0.7)
+      .to(".sheet .rl, .sheet .ceil", { opacity: 1, duration: 0.8, ease: "power1.out" }, 1.4)
+      .fromTo(".sheet .bub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE }, 2.0)
+      .set(".sheet .dot", { opacity: 1 }, 2.5)
+      .to(".sheet .lead", { strokeDashoffset: 0, duration: 0.8 }, 2.5)
+      .fromTo(".sheet .dot", { y: 0 }, { y: -228, duration: 0.8 }, 2.5)
+      .to(".sheet .dot", { opacity: 0, duration: 0.15 }, 3.3)
+      .set("#ot-clip-r", { attr: { width: 0 } }, 0)
+      .to(".sheet .ot", { opacity: 1, duration: 0.2, ease: "none" }, 3.25)
+      .to("#ot-clip-r", { attr: { width: 338 }, duration: 0.9, ease: EASE }, 3.3)
+      .fromTo(".sheet .tg", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE }, 3.9)
+      .fromTo(".sheet .sug", { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.6, ease: EASE }, 4.15);
   } else {
-    gsap.set([h1, "[data-hero-in]", "[data-hero-window]"], { clearProps: "all" });
+    gsap.set("[data-hero-in]", { clearProps: "all" });
   }
 
-  /* ---------- quiet reveals on headings and text blocks ---------- */
+  /* ---------- try it: the sample plays once when it comes into view ---------- */
+  if (move) ScrollTrigger.create({ trigger: ".work", start: "top 72%", once: true, onEnter: () => hero.play("ceiling") });
+
+  /* ---------- section headings and quiet reveals ---------- */
   if (move) {
-    $$("[data-reveal]").forEach((el) => gsap.to(el, { opacity: 1, y: 0, duration: 0.8, ease: EASE, scrollTrigger: { trigger: el, start: "top 88%", once: true } }));
-    gsap.from($$(".msg"), { opacity: 0, y: 12, duration: 0.5, ease: EASE, stagger: 0.45, scrollTrigger: { trigger: ".phone__body", start: "top 75%", once: true } });
+    $$("[data-split]").forEach((h) => {
+      gsap.fromTo($$(".wi", h), { yPercent: 112 }, { yPercent: 0, duration: 1, ease: EASE, stagger: { amount: 0.3, ease: "power2.out" }, scrollTrigger: { trigger: h, start: "top 88%", once: true } });
+    });
+    ScrollTrigger.batch("[data-reveal]", {
+      start: "top 90%", once: true,
+      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.8, ease: EASE, stagger: 0.08, overwrite: true }),
+    });
+    gsap.from("#ex-rows .row", { opacity: 0, y: 10, duration: 0.6, ease: EASE, stagger: 0.09, scrollTrigger: { trigger: "#ex-rows", start: "top 85%", once: true } });
+
+    /* header takes the dark palette while it sits over a dark section */
+    $$(".on-dark").forEach((d) => ScrollTrigger.create({ trigger: d, start: "top 32px", end: "bottom 32px", toggleClass: { targets: ".top", className: "on-dark" } }));
+
+    /* header: a hairline that fills as the page is read */
+    gsap.to(".top__prog", { scaleX: 1, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.3 } });
+
+    /* the supervisor's chat: sent, answered, played, answered */
+    const msgs = $$(".phone__body .msg"), bars = $$(".msg--voice .wave i");
+    const dots = Object.assign(document.createElement("div"), { className: "msg msg--in typing", innerHTML: "<i></i><i></i><i></i>" });
+    dots.setAttribute("aria-hidden", "true");
+    msgs[1].before(dots);
+    gsap.set(dots, { display: "none" });
+    gsap.set(msgs, { opacity: 0, y: 12 });
+    const reply = (tl, msg, at) => tl
+      .set(dots, { display: "flex", opacity: 1 }, at)
+      .to(dots.children, { y: -3, duration: 0.22, stagger: 0.1, repeat: 1, yoyo: true, ease: "power1.inOut" }, at)
+      .set(dots, { display: "none" }, at + 0.7)
+      .to(msg, { opacity: 1, y: 0, duration: 0.45, ease: EASE }, at + 0.7);
+    const chat = gsap.timeline({ paused: true });
+    chat.to(msgs[0], { opacity: 1, y: 0, duration: 0.6, ease: EASE }, 0);
+    reply(chat, msgs[1], 0.9);
+    chat.to(msgs[2], { opacity: 1, y: 0, duration: 0.5, ease: EASE }, 2.3)
+      .to(bars, { backgroundColor: css("--scrub"), duration: 0.05, stagger: 0.09 }, 2.9);
+    msgs[2].after(dots.cloneNode(true));
+    const dots2 = msgs[2].nextElementSibling; gsap.set(dots2, { display: "none" });
+    chat.set(dots2, { display: "flex", opacity: 1 }, 4.6)
+      .to(dots2.children, { y: -3, duration: 0.22, stagger: 0.1, repeat: 1, yoyo: true, ease: "power1.inOut" }, 4.6)
+      .set(dots2, { display: "none" }, 5.3)
+      .to(msgs[3], { opacity: 1, y: 0, duration: 0.45, ease: EASE }, 5.3);
+    ScrollTrigger.create({ trigger: ".phone__body", start: "top 70%", once: true, onEnter: () => chat.play() });
+
+    /* the close: nine cells, the last one to light is the one that needs you */
+    gsap.fromTo(".close__grid i", { opacity: 0, scale: 0.6 }, {
+      opacity: 1, scale: 1, duration: 0.7, ease: EASE,
+      stagger: (i) => (i === 2 ? 0.7 : (i > 2 ? i - 1 : i) * 0.07),
+      scrollTrigger: { trigger: ".close__grid", start: "top 85%", once: true },
+    });
   }
 
-  /* ---------- the big moment: photos in, one record per site ---------- */
+  /* ---------- the big moment: photos in, one record per site, and the grid becomes the mark ---------- */
   const sec = $("#how");
-  const tiles = $$(".tile", sec), sites = $$(".site", sec), exc = $(".site--exc", sec);
+  const tiles = $$(".tile", sec), sites = $$(".site", sec), exc = $(".site--exc", sec), grid = $(".sites", sec);
   const others = sites.filter((s) => s !== exc), labels = $$(".site__l", sec), beats = $$(".beat", sec), band = $(".site__x", sec), stage = $(".stage", sec);
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const scatter = tiles.map(() => ({ x: rnd() - 0.5, y: rnd() - 0.5, r: (rnd() - 0.5) * 80 }));
@@ -278,9 +357,10 @@
       return;
     }
     sec.classList.add("is-pinned");
+    const ink = css("--ink", sec), green = css("--scrub", sec);
     const tl = gsap.timeline({
       defaults: { ease: "none" },
-      scrollTrigger: { trigger: ".moment__pin", start: "top top", end: "+=260%", pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: ".moment__pin", start: "top top", end: "+=320%", pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true },
     });
     tl.from(tiles, { ...from(), duration: 0.9 }, 0)
       .to(beats[0], { autoAlpha: 0, y: -18, duration: 0.25 }, 0.95)
@@ -291,9 +371,12 @@
       .fromTo(beats[2], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.25 }, 2)
       .to(tiles, { opacity: 0, duration: 0.35 }, 2)
       .to(labels.filter((l) => !exc.contains(l)), { opacity: 0, duration: 0.3 }, 2)
-      .to(others, { backgroundColor: "#e8eeec", borderColor: "#e8eeec", duration: 0.4 }, 2.05)
-      .to(exc, { backgroundColor: "#3fc3a8", borderColor: "#3fc3a8", duration: 0.4 }, 2.05)
-      .to({}, { duration: 0.45 });
+      .to(others, { backgroundColor: ink, borderColor: ink, duration: 0.4 }, 2.05)
+      .to(exc, { backgroundColor: green, borderColor: green, duration: 0.4 }, 2.05)
+      .to(band, { opacity: 0, duration: 0.3 }, 3)
+      .to(grid, { gap: () => grid.clientWidth / 8, duration: 0.8, ease: "power2.inOut" }, 3)
+      .to(sites, { borderRadius: () => grid.clientWidth / 32, duration: 0.8, ease: "power2.inOut" }, 3)
+      .to({}, { duration: 0.5 });
     return () => sec.classList.remove("is-pinned");
   });
 
