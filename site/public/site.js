@@ -331,13 +331,7 @@
     rp.addEventListener("click", again);
     rp.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); again(); } });
 
-    /* now and then the green cell asks for a look; it waits a while and repeats rarely */
-    const blink = gsap.timeline({ repeat: -1, repeatDelay: 6.5, delay: 6.5 })
-      .to(".hero .stop", { scale: 1.6, duration: 0.26, ease: "power2.out" })
-      .to(".hero .stop", { scale: 1, duration: 0.55, ease: "power3.inOut" });
-    ScrollTrigger.create({ trigger: ".hero", start: "top bottom", end: "bottom top", onToggle: (s) => (s.isActive ? blink.play() : blink.pause()) });
-
-    /* fine pointers only: the drafting grid lights up under the cursor, and the main buttons lean in a little */
+    /* fine pointers only: the drafting grid lights up under the cursor */
     if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
       const hh = $(".hero"), hs = $(".hero__spot"), p = { x: 0, y: 0 };
       const apply = () => { hs.style.setProperty("--mx", `${p.x}px`); hs.style.setProperty("--my", `${p.y}px`); };
@@ -348,14 +342,6 @@
         qx(e.clientX - r.left); qy(e.clientY - r.top); hh.classList.add("is-aware");
       });
       hh.addEventListener("pointerleave", () => hh.classList.remove("is-aware"));
-      $$(".hero .btn--primary, .top .btn--primary, #cta").forEach((b) => {
-        const tx = gsap.quickTo(b, "--tx", { duration: 0.5, ease: "power3" }), ty = gsap.quickTo(b, "--ty", { duration: 0.5, ease: "power3" });
-        b.addEventListener("pointermove", (e) => {
-          const r = b.getBoundingClientRect();
-          tx(Math.max(-6, Math.min(6, (e.clientX - r.left - r.width / 2) * 0.14))); ty(Math.max(-4, Math.min(4, (e.clientY - r.top - r.height / 2) * 0.18)));
-        });
-        b.addEventListener("pointerleave", () => { tx(0); ty(0); });
-      });
     }
   } else {
     gsap.set("[data-hero-in]", { clearProps: "all" });
@@ -464,22 +450,19 @@
   });
 
   /* which section you are in: the nav underline stays, and the sheet label names it */
+  const navLinks = $$(".top__nav a, .menu a");
   $$(".top__nav a").forEach((a) => {
     const s = $(a.getAttribute("href"));
-    if (!s) return;
-    ScrollTrigger.create({ trigger: s, start: "top 45%", end: "bottom 45%", onToggle: (self) => $$(`a[href="${a.getAttribute("href")}"]`, $(".top")).forEach((x) => (self.isActive ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"))) });
+    if (s) ScrollTrigger.create({ trigger: s, start: "top 45%", end: "bottom 45%", onToggle: (self) => navLinks.filter((x) => x.hash === a.hash).forEach((x) => (self.isActive ? x.setAttribute("aria-current", "true") : x.removeAttribute("aria-current"))) });
   });
-  const hud = $(".hud"), hn = $(".hud__n"), ht = $(".hud__t span"), sheets = $$("[data-sheet]");
+  const hud = $(".hud"), hn = $(".hud__n"), ht = $(".hud__t"), sheets = $$("[data-sheet]");
   sheets.forEach((s, i) => ScrollTrigger.create({
     trigger: s, start: "top 55%", end: "bottom 55%",
     onToggle: (self) => {
       if (!self.isActive) return;
       hud.classList.toggle("is-on", i > 0);
       hn.textContent = `Sheet ${i + 1} of ${sheets.length}`;
-      const name = s.dataset.sheet;
-      if (ht.textContent === name) return;
-      ht.textContent = name;
-      if (move) gsap.fromTo(ht, { yPercent: 100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.3, ease: EASE, overwrite: true });
+      ht.textContent = s.dataset.sheet;
     },
   }));
 

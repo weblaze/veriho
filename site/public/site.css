@@ -62,7 +62,7 @@ a { color: inherit; }
 .sample { margin-top: 16px; font-size: .875rem; line-height: 1.4; color: var(--ink-muted); }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 4px; font-weight: 500; font-size: 1rem; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out, scale .16s var(--ease); translate: var(--tx) var(--ty); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid transparent; border-radius: 4px; font-weight: 500; font-size: 1rem; line-height: 1; text-decoration: none; cursor: pointer; transition: background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out, scale .16s var(--ease); }
 .btn--small { min-height: 44px; padding: 0 16px; font-size: .9375rem; }
 .btn--primary { background: var(--scrub); color: var(--on-scrub); }
 .btn--primary:hover { background: color-mix(in srgb, var(--scrub), #000 14%); }
@@ -406,8 +406,6 @@ a { color: inherit; }
 }
 
 /* ===== Pass 2: finesse, hover, press, focus ===== */
-@property --tx { syntax: "<length>"; inherits: false; initial-value: 0px; }
-@property --ty { syntax: "<length>"; inherits: false; initial-value: 0px; }
 ::selection { background: var(--scrub); color: var(--on-scrub); }
 .link--btn { background: none; border: 0; padding-inline: 0; cursor: pointer; color: inherit; font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .link--btn:hover { text-decoration-thickness: 2px; }
@@ -455,19 +453,6 @@ a { color: inherit; }
 .rec { transition: border-color .3s var(--ease); }
 .rec.is-approved { border-color: var(--scrub); }
 .btn svg { width: 18px; height: 18px; }
-@media (hover: hover) and (pointer: fine) {
-  .rec:hover, .inbox:hover, .exc:hover, .calc:hover, .card:hover, .entry:hover { border-color: var(--line-strong); }
-  .rec, .inbox, .exc, .calc, .card, .entry { transition: border-color .2s var(--ease); }
-  .rec.is-approved { border-color: var(--scrub); }
-  .row { transition: background-color .2s ease-out; }
-  .row:hover { background: color-mix(in srgb, var(--surface-sunken) 55%, transparent); }
-  .days i { transition: scale .18s var(--ease); }
-  .days:hover i:hover { scale: 1 1.7; }
-  .req::before { content: ""; position: absolute; left: -20px; top: 28px; width: 8px; height: 8px; border-radius: 1px; background: var(--scrub); scale: 0; transition: scale .2s var(--ease); }
-  .req { position: relative; }
-  .req:hover::before { scale: 1; }
-  .req dt { transition: color .2s ease-out; } .req:hover dt { color: var(--scrub); }
-}
 
 /* planner slider: a square thumb, in the brand's own shape */
 .range { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
@@ -484,18 +469,15 @@ a { color: inherit; }
 .rail i.on { background: var(--scrub); }
 
 /* the close: the cell that needs you goes where you point */
-.close__grid i { transition: background-color .22s var(--ease), scale .22s var(--ease); }
+.close__grid i { transition: background-color .22s var(--ease); }
 @media (hover: hover) and (pointer: fine) {
   .close__grid:hover i.g:not(:hover) { background: var(--ink); }
-  .close__grid i:hover { background: var(--scrub); scale: .9; }
+  .close__grid i:hover { background: var(--scrub); }
 }
 
 /* sheet label: which sheet of the drawing set you are on */
 .hud { position: fixed; left: var(--gut); bottom: 20px; z-index: 9; display: none; align-items: baseline; gap: 12px; font: 400 12px/1 var(--mono); letter-spacing: .06em; color: var(--ink-muted); pointer-events: none; opacity: 0; transition: opacity .3s var(--ease), color .3s var(--ease); }
 .hud.is-on { opacity: 1; }
-.hud.on-dark { color: var(--ink-muted); background: none; }
-.hud__t { display: inline-block; overflow: hidden; height: 14px; }
-.hud__t > span { display: inline-block; }
 @media (min-width: 1200px) { .hud { display: flex; } }
 @media (scripting: none) { .hud { display: none !important; } }
-@media (prefers-reduced-motion: reduce) { .hero__spot, .hud { display: none !important; } .btn { translate: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hero__spot, .hud { display: none !important; } }
