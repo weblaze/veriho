@@ -466,7 +466,7 @@ a { color: inherit; }
 
 /* ===== Pass 6: paper, display type, a stage ===== */
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-display: swap; src: url(/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2"); }
-:root { --surface: #e7e5df; --surface-raised: #f3f1ec; --surface-sunken: #dfdcd5; --line: #d1cec6; --line-strong: #8f8d86; --ink: #242321; --ink-muted: #69675f; --scrub-soft: #d3e4dc; --thread: #0e9174; --display: "Bricolage Grotesque", var(--sans); }
+:root { --surface: #e7e5df; --surface-raised: #f3f1ec; --surface-sunken: #dfdcd5; --line: #d1cec6; --line-strong: #8f8d86; --ink: #242321; --ink-muted: #5b5951; --scrub-soft: #d3e4dc; --thread: #0e9174; --display: "Bricolage Grotesque", var(--sans); }
 .on-dark { --surface: #161815; --surface-raised: #1e211e; --surface-sunken: #101210; --line: #2c302c; --line-strong: #6d726d; --ink: #ebe9e3; --ink-muted: #a2a39b; --thread: #2fd1ab; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: clip; }
