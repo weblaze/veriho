@@ -98,7 +98,7 @@ a { color: inherit; }
 /* Photos: a record, shown whole, with the time and place on it */
 .photo { position: relative; border-radius: 6px; overflow: hidden; background: var(--surface-sunken); }
 .photo svg { width: 100%; height: auto; aspect-ratio: 4 / 3; }
-.card .stamp, .bubble .stamp { font-size: 10px; line-height: 14px; padding: 3px 6px; letter-spacing: .04em; }
+.card .stamp, .bubble .stamp { font-size: 11px; line-height: 14px; padding: 4px 8px; letter-spacing: .04em; }
 .stamp { position: absolute; inset: auto 0 0 0; padding: 4px 8px; background: rgba(0, 0, 0, .62); color: #fff; font: 400 11px/15px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 
 /* 1. Hero */
@@ -208,7 +208,7 @@ a { color: inherit; }
 .t1 { background: linear-gradient(160deg, #c3cbcc 0 55%, #46505a 55%); }
 .t2 { background: linear-gradient(90deg, #ddd6ca 0 50%, #a4a39e 50%); }
 .t3 { background: linear-gradient(120deg, #a9cfcc, #7fb0ac); }
-.site__l { position: absolute; left: 8px; bottom: 6px; font-weight: 400; color: var(--ink-muted); font-size: .75rem; }
+.site__l { position: absolute; left: 10px; bottom: 10px; font-weight: 400; color: var(--ink-muted); font-size: .75rem; }
 .site__x { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px; background: var(--scrub); color: var(--on-scrub); border-radius: 0 0 3px 3px; font-weight: 600; font-size: clamp(.75rem, 1.3vw, 1rem); line-height: 1.2; }
 .site--exc .site__l { display: none; }
 @media (max-width: 900px) {
