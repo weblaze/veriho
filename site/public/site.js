@@ -52,74 +52,6 @@
     return parts.length ? parts.join(" ") : "Filed to the project. Nobody is messaged.";
   };
 
-  /* ---------- hero: a message becomes a record ---------- */
-  const hero = (() => {
-    const bubbleMedia = $("#h-bubble-media"), caption = $("#h-caption"), time = $("#h-time");
-    const recMedia = $("#h-rec-media"), note = $("#h-note"), tags = $("#h-tags");
-    const rec = $("#h-rec"), result = $("#h-result"), approve = $("#h-approve"), dot = $(".wire__dot");
-    const chips = $$(".chip"), routeBtns = $$(".route", rec);
-    let tl, current = "ceiling";
-    const pick = $(".picker"), ind = $(".picker__ind");
-    const place = (still) => {
-      const c = $(".chip[aria-pressed=\"true\"]", pick);
-      if (!c) return;
-      if (still) ind.style.transition = "none";
-      ind.style.translate = `${c.offsetLeft}px 0`; ind.style.width = `${c.offsetWidth}px`;
-      if (still) { ind.offsetWidth; ind.style.transition = ""; }
-    };
-    pick.classList.add("has-ind");
-    addEventListener("resize", () => place(true));
-
-    const fill = (k) => {
-      const s = SAMPLES[k];
-      time.textContent = s.time;
-      if (s.voice) {
-        bubbleMedia.innerHTML = `<div class="vn"><button class="play" type="button" tabindex="-1" aria-label="Voice note, ${s.dur} (sample)">${ICON("i-play")}</button><span class="wave" aria-hidden="true">${WAVE}</span><span class="data">${s.dur}</span></div>`;
-        caption.hidden = true;
-        recMedia.innerHTML = `<div class="well"><div class="well__l"><span class="data">Voice note, ${s.dur}. Heard in Hindi:</span></div><p class="well__t" lang="hi">${s.heard}</p></div>`;
-      } else {
-        bubbleMedia.innerHTML = photo(s.photo, s.stamp);
-        caption.hidden = false; caption.textContent = s.caption;
-        recMedia.innerHTML = photo(s.photo, s.stamp);
-      }
-      note.textContent = s.note;
-      tags.innerHTML = s.tags.map(tagHTML).join("");
-      routeBtns.forEach((b) => b.setAttribute("aria-pressed", String(s.routes.includes(b.dataset.route))));
-      result.textContent = ""; approve.disabled = false; approve.textContent = "Approve"; rec.classList.remove("is-approved");
-    };
-
-    const play = (k) => {
-      current = k;
-      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.sample === k)));
-      fill(k); place();
-      if (!move) return;
-      tl && tl.kill();
-      const wire = dot.parentElement, flat = !matchMedia("(max-width: 640px)").matches;
-      const parts = Array.from(rec.children);
-      tl = gsap.timeline()
-        .fromTo("#h-bubble", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: EASE }, 0)
-        .fromTo(dot, { x: 0, y: 0, opacity: 1 }, { x: flat ? wire.clientWidth - 8 : 0, y: flat ? 0 : wire.clientHeight - 8, duration: 0.55, ease: "power2.inOut" }, 0.2)
-        .fromTo(parts, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: EASE, stagger: 0.07 }, 0.55)
-        .to(dot, { opacity: 0, duration: 0.2 }, 0.75)
-        .from("#h-tags .tag", { opacity: 0, y: 4, duration: 0.3, ease: EASE, stagger: 0.06 }, 0.95);
-    };
-
-    chips.forEach((c) => c.addEventListener("click", () => c.dataset.sample !== current || approve.disabled ? play(c.dataset.sample) : null));
-    routeBtns.forEach((b) => b.addEventListener("click", () => {
-      if (approve.disabled) return;
-      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
-    }));
-    approve.addEventListener("click", () => {
-      const on = routeBtns.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.dataset.route);
-      result.innerHTML = `${ICON("i-check")}${outcome(on)}`;
-      approve.disabled = true; approve.innerHTML = `${ICON("i-check")}Approved`; rec.classList.add("is-approved");
-      if (move) gsap.fromTo(result, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.4, ease: EASE });
-    });
-    document.fonts && document.fonts.ready.then(() => place(true));
-    place(true);
-    return { play };
-  })();
-
   /* ---------- inbox ---------- */
   (() => {
     const list = $("#in-cards"), count = $("#in-count"), empty = $("#in-empty"), log = $("#in-log");
@@ -280,36 +212,10 @@
     });
   })();
 
-  /* ---------- plan rooms light their label under the pointer ---------- */
-  $$(".sheet .room").forEach((r) => {
-    const l = $(`.sheet .rl text[data-r="${r.dataset.r}"]`);
-    if (!l) return;
-    r.addEventListener("pointerenter", () => l.classList.add("hot"));
-    r.addEventListener("pointerleave", () => l.classList.remove("hot"));
-  });
-  if (!move) $(".sheet .rp").remove();
-
-  /* ---------- header hairline once you scroll, and the thread down the left edge ---------- */
+  /* ---------- header hairline once you scroll ---------- */
   (() => {
-    const top = $(".top"), th = $(".thread"), dot = $(".thread b");
-    const upd = () => {
-      const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, scrollY / max) : 0;
-      top.classList.toggle("is-stuck", scrollY > 8);
-      th.style.setProperty("--p", `${p * 100}%`); dot.style.top = `calc(${p * 100}% - ${p * 6}px)`;
-    };
-    addEventListener("scroll", upd, { passive: true }); addEventListener("resize", upd); upd();
-  })();
-
-  /* ---------- the story's place: the header names the chapter you are in and inks in the ones behind you ---------- */
-  (() => {
-    const links = $$("a[data-ch]"), tops = [1, 2, 3, 4, 5, 6, 7].map((n) => $(`section[data-ch="${n}"]`)), after = $("#needs");
-    const paint = () => {
-      const y = innerHeight * 0.55;
-      let cur = -1; tops.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) cur = i; });
-      if (after.getBoundingClientRect().top <= y) cur = 7;
-      links.forEach((a) => { const i = +a.dataset.ch - 1; a.classList.toggle("is-done", i < cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-    };
-    addEventListener("scroll", paint, { passive: true }); addEventListener("resize", paint); paint();
+    const top = $(".top"), upd = () => top.classList.toggle("is-stuck", scrollY > 8);
+    addEventListener("scroll", upd, { passive: true }); upd();
   })();
 
   if (!hasG) { document.documentElement.classList.add("still"); return; }
@@ -344,35 +250,9 @@
       .fromTo(".hero .stop", { scale: 0 }, { scale: 1, duration: 0.6 }, 0.62)
       .fromTo("[data-hero-in]", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1 }, 0.35);
 
-    /* the drawing: walls first, then the rest, then a message travels in and is filed on its room */
-    const P = gsap.timeline({ defaults: { ease: "power2.inOut" }, paused: true });
-    ScrollTrigger.create({ trigger: ".sheet", start: "top 72%", once: true, onEnter: () => P.play() });
-    P.to(".sheet .wall", { strokeDashoffset: 0, duration: 1.7 }, 0)
-      .to(".sheet .part", { strokeDashoffset: 0, duration: 1.4 }, 0.25)
-      .to(".sheet .door", { strokeDashoffset: 0, duration: 0.9, ease: "power1.out" }, 0.85)
-      .to(".sheet .fx path", { strokeDashoffset: 0, duration: 1, stagger: { amount: 0.6, from: "start" }, ease: "power1.out" }, 0.9)
-      .to(".sheet .ax-g, .sheet .tb", { opacity: 1, duration: 0.9, ease: "power1.out" }, 0.7)
-      .to(".sheet .rl, .sheet .ceil", { opacity: 1, duration: 0.8, ease: "power1.out" }, 1.4)
-      .fromTo(".sheet .bub", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE }, 2.0)
-      .set(".sheet .dot", { opacity: 1 }, 2.5)
-      .to(".sheet .lead", { strokeDashoffset: 0, duration: 0.8 }, 2.5)
-      .fromTo(".sheet .dot", { y: 0 }, { y: -228, duration: 0.8 }, 2.5)
-      .to(".sheet .dot", { opacity: 0, duration: 0.15 }, 3.3)
-      .set("#ot-clip-r", { attr: { width: 0 } }, 0)
-      .to(".sheet .ot", { opacity: 1, duration: 0.2, ease: "none" }, 3.25)
-      .to("#ot-clip-r", { attr: { width: 338 }, duration: 0.9, ease: EASE }, 3.3)
-      .fromTo(".sheet .tg", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.6, ease: EASE }, 3.9)
-      .fromTo(".sheet .sug", { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.6, ease: EASE }, 4.15)
-      .to(".sheet .rp", { opacity: 1, duration: 0.4, ease: "power1.out" }, 5);
-    const rp = $(".sheet .rp"), again = () => P.restart();
-    rp.addEventListener("click", again);
-    rp.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); again(); } });
   } else {
     gsap.set("[data-hero-in]", { clearProps: "all" });
   }
-
-  /* ---------- try it: the sample plays once when it comes into view ---------- */
-  if (move) ScrollTrigger.create({ trigger: ".work", start: "top 72%", once: true, onEnter: () => hero.play("ceiling") });
 
   /* ---------- section headings and quiet reveals ---------- */
   if (move) {
@@ -385,23 +265,11 @@
     });
     gsap.from("#ex-rows .row", { opacity: 0, y: 10, duration: 0.6, ease: EASE, stagger: 0.09, scrollTrigger: { trigger: "#ex-rows", start: "top 85%", once: true } });
 
-    /* header takes the dark palette while it sits over a dark section */
-    /* the closing section and the footer are one dark block, so they share one trigger */
-    $$(".on-dark").filter((d) => !d.matches(".foot")).forEach((d) => {
-      const end = d.matches(".close") ? { endTrigger: ".foot" } : {};
-      ScrollTrigger.create({ trigger: d, ...end, start: "top 32px", end: "bottom 32px", toggleClass: { targets: ".top", className: "on-dark" } });
+    /* the header takes the dark palette over the dark part, and a paper one over the green close */
+    $$(".on-dark, .fin").filter((d) => !d.matches(".foot")).forEach((d) => {
+      const end = d.matches(".fin") ? { endTrigger: ".foot" } : {};
+      ScrollTrigger.create({ trigger: d, ...end, start: "top 32px", end: "bottom 32px", toggleClass: { targets: ".top", className: d.matches(".fin") ? "on-fin" : "on-dark" } });
     });
-
-    /* the statement lights up word by word as it is read */
-    const mf = $("[data-mf]");
-    const split = (node) => [...node.childNodes].forEach((n) => {
-      if (n.nodeType !== 3) return split(n);
-      const f = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach((p) => { if (!p) return; if (/^\s+$/.test(p)) f.append(p); else f.append(Object.assign(document.createElement("span"), { className: "mw", textContent: p })); });
-      n.replaceWith(f);
-    });
-    split(mf);
-    gsap.fromTo($$(".mw", mf), { opacity: 0.16 }, { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: mf, start: "top 78%", end: "bottom 55%", scrub: 0.4 } });
 
     /* the supervisor's chat: sent, answered, played, answered */
     const msgs = $$(".phone__body .msg"), bars = $$(".msg--voice .wave i");
@@ -428,41 +296,6 @@
       .to(msgs[3], { opacity: 1, y: 0, duration: 0.45, ease: EASE }, 5.3);
     ScrollTrigger.create({ trigger: ".phone__body", start: "top 70%", once: true, onEnter: () => chat.play() });
 
-    /* the five steps under the cubes fill as they are read */
-    const flow = $(".sflow");
-    if (flow) {
-      const li = $$("li", flow); flow.classList.add("is-live");
-      ScrollTrigger.create({ trigger: flow, start: "top 88%", end: "top 42%", scrub: 0.4, onUpdate: (self) => {
-        const p = self.progress, n = Math.min(li.length - 1, Math.floor(p * li.length));
-        flow.style.setProperty("--rp", p);
-        li.forEach((x, i) => { x.classList.toggle("is-on", p > 0 && i <= n); x.classList.toggle("is-now", p > 0 && i === n); });
-      } });
-      flow.style.setProperty("--rp", 0);
-    }
-    $$("[data-words]").forEach((h) => {
-      const st = { trigger: h, start: "top 85%", once: true };
-      gsap.fromTo($$(".wi", h), { yPercent: 112 }, { yPercent: 0, duration: 1, ease: EASE, stagger: { amount: 0.3, ease: "power2.out" }, scrollTrigger: st });
-      gsap.fromTo($$(".stop", h), { scale: 0 }, { scale: 1, duration: 0.6, delay: 0.55, ease: EASE, scrollTrigger: st });
-    });
-  }
-
-  /* ---------- chapters: the thread drops in and lands on each number ---------- */
-  if (move) {
-    $$(".chap").forEach((c) => {
-      const l = $(".chap__l", c), d = $(".chap__d", c), t = $$("b, span:not([aria-hidden])", c);
-      gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: c, start: "top 96%", end: "top 58%", scrub: 0.4 } })
-        .fromTo(l, { scaleY: 0 }, { scaleY: 1, duration: 1 }, 0)
-        .fromTo(d, { scale: 0 }, { scale: 1, duration: 0.2, ease: "power2.out" }, 0.85)
-        .fromTo(t, { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.08 }, 0.8);
-    });
-
-    /* the dark chapters open out of the page: a rounded card that grows to the edges as it arrives, and lets go of them as it leaves */
-    $$(".panel").forEach((p) => {
-      const bg = $(".panel__bg", p), pad = () => Math.max(6, parseFloat(getComputedStyle($(".wrap", p)).paddingLeft) - 14);
-      const shut = () => `inset(0px ${pad()}px 0px ${pad()}px round 36px)`, open = "inset(0px 0px 0px 0px round 0px)";
-      gsap.fromTo(bg, { clipPath: shut }, { clipPath: open, ease: "none", scrollTrigger: { trigger: p, start: "top 98%", end: "top 28%", scrub: true, invalidateOnRefresh: true } });
-      if (p.matches("#head")) gsap.fromTo(bg, { clipPath: open }, { clipPath: shut, ease: "none", immediateRender: false, scrollTrigger: { trigger: p, start: "bottom 72%", end: "bottom 14%", scrub: true, invalidateOnRefresh: true } });
-    });
   }
 
   document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());

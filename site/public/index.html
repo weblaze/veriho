@@ -88,26 +88,20 @@
       <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><use href="#mark"/></svg>
       <span class="brand__name">VeriHO</span>
     </a>
-    <nav class="top__nav" aria-label="The story, in order">
-      <a href="#supervisor" data-ch="1">Supervisor</a>
-      <a href="#sites" data-ch="2">Sites</a>
-      <a href="#filed" data-ch="3">Filing</a>
-      <a href="#confirm" data-ch="4">Coordinator</a>
-      <a href="#planner" data-ch="5">Planner</a>
-      <a href="#head" data-ch="6">Head</a>
-      <a href="#report" data-ch="7">Doctor</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#address">The record</a>
+      <a href="#head">Head office</a>
+      <a href="#report">Doctor</a>
     </nav>
     <a class="btn btn--primary btn--small" href="#contact" data-keep>Book a walkthrough</a>
     <button class="top__menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
   </div>
   <nav class="menu" id="menu" aria-label="Menu">
-    <a href="#supervisor" data-ch="1">Supervisor</a>
-    <a href="#sites" data-ch="2">Sites</a>
-    <a href="#filed" data-ch="3">Filing</a>
-    <a href="#confirm" data-ch="4">Coordinator</a>
-    <a href="#planner" data-ch="5">Planner</a>
-    <a href="#head" data-ch="6">Head</a>
-    <a href="#report" data-ch="7">Doctor</a>
+    <a href="#how">How it works</a>
+    <a href="#address">The record</a>
+    <a href="#head">Head office</a>
+    <a href="#report">Doctor</a>
   </nav>
 </header>
 
@@ -127,36 +121,22 @@
       <p class="lede">VeriHO is the operations system for clinic fit-out contractors.</p>
       <div class="actions">
         <a class="btn btn--primary" href="#contact">Book a walkthrough</a>
-        <a class="link" href="#demo">Try it with a sample</a>
+        <a class="link" href="#how">See how it works</a>
       </div>
     </div>
     <div class="field__slot" aria-hidden="true"></div>
-    <p class="lab hero__lab hero__lab--in" aria-hidden="true" data-hero-in>In / photos, voice notes</p>
-    <p class="lab hero__lab hero__lab--out" aria-hidden="true" data-hero-in>Out / doctor, procurement, head</p>
+    <p class="lab hero__lab hero__lab--in" aria-hidden="true" data-hero-in>In / photos, voice notes, texts</p>
+    <p class="lab hero__lab hero__lab--out" aria-hidden="true" data-hero-in>Out / filed records, sent on</p>
   </div>
 </section>
 
-<!-- 1a. What it does, then the drawing -->
-<section class="sec manifesto wrap" id="what" aria-labelledby="mf-h">
-  <h2 class="lab mf__l" id="mf-h">What it does</h2>
-  <p class="mf" data-mf>Supervisors send a photo or a voice note on WhatsApp. VeriHO files it to the project and <em>suggests who needs it.</em> The coordinator confirms in one click.</p>
-</section>
-
-<!-- 2. Supervisors -->
-<section class="sec sup wrap" id="supervisor" data-ch="1" aria-labelledby="sup-h">
-  <p class="chap"><span class="chap__l" aria-hidden="true"></span><span class="chap__d" aria-hidden="true"></span><b>01</b><span>It starts with a photo on WhatsApp</span></p>
-  <div class="sup__text">
-    <h2 class="h2" id="sup-h" data-reveal>Supervisors only send. There is nothing to learn.</h2>
-    <p data-reveal class="body">They already use WhatsApp, so VeriHO lives there. A supervisor sends what they would send anyway.</p>
-    <dl class="sends" data-reveal>
-      <div><dt>A photo with a line</dt><dd>VeriHO keeps the photo whole, with the time and place on it.</dd></div>
-      <div><dt>A text</dt><dd>Short and plain is fine.</dd></div>
-      <div><dt>A voice note in Hindi</dt><dd>VeriHO writes it down and puts one clean English line on the record.</dd></div>
-      <div><dt>A location</dt><dd>Shared from WhatsApp like any other message.</dd></div>
-    </dl>
-    <p data-reveal class="body body--muted">The first time, the office sends a link that opens WhatsApp with the person's code already typed. After that, they just send.</p>
-  </div>
-
+<!-- 2. What it does: the statement lights up as the dot drops from the headline and swings -->
+<section class="stage st-what" id="what" aria-labelledby="mf-h">
+  <div class="stage__pin wrap what">
+    <div class="what__text">
+      <h2 class="lab" id="mf-h">What it does</h2>
+      <p class="mf" data-mf>Supervisors send a photo or a voice note on WhatsApp. VeriHO files it to the project and <em>suggests who needs it.</em> The coordinator confirms in one click.</p>
+    </div>
   <div class="phone" aria-label="Sample WhatsApp chat">
     <div class="phone__bar"><span class="phone__title">VeriHO</span><span class="phone__sub">Sample chat</span></div>
     <div class="phone__body">
@@ -176,199 +156,113 @@
       <div class="msg msg--in"><p>Got it. Filed to Site 2.</p><span class="msg__t data">5:41 PM</span></div>
     </div>
   </div>
+  </div>
 </section>
 
-<!-- 1b. Many sites, one head office: the cubes -->
-<section class="sec hubs wrap" id="sites" data-ch="2" aria-labelledby="hub-h">
-  <p class="chap"><span class="chap__l" aria-hidden="true"></span><span class="chap__d" aria-hidden="true"></span><b>02</b><span>It joins what every other site sent</span></p>
-  <div class="hubs__top">
-    <h2 class="hubs__h" id="hub-h" data-words>
-      <span class="hl hubs__a"><span class="w"><span class="wi">Many</span></span> <span class="w"><span class="wi">sites,</span></span></span>
-      <span class="hl hubs__b"><span class="w"><span class="wi">one</span></span> <span class="w"><span class="wi">head</span></span> <span class="w"><span class="wi">office<i class="stop" aria-hidden="true"></i><span class="vh">.</span></span></span></span>
-    </h2>
-    <p class="hubs__note">Supervisors keep sending what they send today: a photo, a voice note, a location. VeriHO does the filing.</p>
-  </div>
-  <div class="cubes cubes--hub" data-cubes="hub" role="img" aria-label="Nine sample sites send photos and notes into one head office, drawn as small blocks joined by thin green lines.">
-    <canvas aria-hidden="true"></canvas>
-    <p class="lab cubes__lab" aria-hidden="true">9 sites &rarr; 1 record</p>
-  </div>
-  <ol class="sflow" aria-label="From site to doctor">
-    <li><b>Receive</b><span>A photo, voice note or location arrives on WhatsApp.</span></li>
-    <li><b>File</b><span>It is filed to the project, with its trade and zone.</span></li>
-    <li><b>Suggest</b><span>VeriHO suggests who needs it.</span></li>
-    <li><b>Confirm</b><span>The coordinator confirms in one click.</span></li>
-    <li><b>Report</b><span>The doctor gets a daily report.</span></li>
-  </ol>
-  <p class="sample">Sample sites. Point at one, or click it.</p>
-</section>
-
-<section class="sec planfig wrap" id="filed" data-ch="3" aria-label="A message from site, filed on its room">
-  <p class="chap"><span class="chap__l" aria-hidden="true"></span><span class="chap__d" aria-hidden="true"></span><b>03</b><span>VeriHO files it and suggests who needs it</span></p>
-  <figure class="sheet" id="sheet">
-      <svg viewBox="0 0 1280 480" role="img" aria-label="Sample floor plan of a clinic. A message from site, ceiling grid done in the OT, is filed as a photo on the OT room, tagged ceiling and critical zone, and suggested to the doctor.">
-        <defs>
-          <pattern id="ceilgrid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#c3cbc8" stroke-width="1"/></pattern>
-          <clipPath id="ot-clip"><rect id="ot-clip-r" x="901" y="41" width="338" height="128"/></clipPath>
-        </defs>
-
-        <!-- grid axes and dimensions -->
-        <g class="ax-g" data-p>
-          <path class="axl" d="M40 27V372M300 27V372M660 27V372M900 27V372M1240 27V372"/>
-          <g class="axb"><circle cx="40" cy="16" r="11"/><circle cx="300" cy="16" r="11"/><circle cx="660" cy="16" r="11"/><circle cx="900" cy="16" r="11"/><circle cx="1240" cy="16" r="11"/></g>
-          <g class="axt"><text x="40" y="20" text-anchor="middle">A</text><text x="300" y="20" text-anchor="middle">B</text><text x="660" y="20" text-anchor="middle">C</text><text x="900" y="20" text-anchor="middle">D</text><text x="1240" y="20" text-anchor="middle">E</text></g>
-          <path class="dim" d="M40 372H1240M35 377L45 367M295 377L305 367M655 377L665 367M895 377L905 367M1235 377L1245 367"/>
-          <g class="dimt"><text x="170" y="364" text-anchor="middle">2 600</text><text x="480" y="364" text-anchor="middle">3 600</text><text x="780" y="364" text-anchor="middle">2 400</text><text x="1070" y="364" text-anchor="middle">3 400</text></g>
-        </g>
-
-        <!-- ceiling grid in the OT -->
-        <rect class="ceil" data-p x="900" y="40" width="340" height="130" fill="url(#ceilgrid)"/>
-
-        <!-- fixtures -->
-        <g class="fx">
-          <path class="d" pathLength="1" d="M70 60H190V84H94V120H70Z"/>
-          <path class="d" pathLength="1" d="M210 130h14v14h-14zM236 130h14v14h-14zM262 130h14v14h-14z"/>
-          <path class="d" pathLength="1" d="M330 62H410V84H330ZM336 126a8 8 0 1 0 16 0a8 8 0 1 0-16 0M376 126a8 8 0 1 0 16 0a8 8 0 1 0-16 0"/>
-          <path class="d" pathLength="1" d="M510 62H590V84H510ZM516 126a8 8 0 1 0 16 0a8 8 0 1 0-16 0M556 126a8 8 0 1 0 16 0a8 8 0 1 0-16 0"/>
-          <path class="d" pathLength="1" d="M676 48H884V68H676ZM720 100H840V132H720Z"/>
-          <path class="d" pathLength="1" d="M70 252H130V322H70ZM170 252H230V322H170ZM270 252H330V322H270ZM70 266H130M170 266H230M270 266H330"/>
-          <path class="d" pathLength="1" d="M440 246H620M440 262H620M440 300H620M440 316H620"/>
-          <path class="d" pathLength="1" d="M740 285a34 34 0 1 0 68 0a34 34 0 1 0-68 0M764 285a10 10 0 1 0 20 0a10 10 0 1 0-20 0"/>
-          <path class="d" pathLength="1" d="M916 246H1100V262H916ZM916 304H1100V322H916Z"/>
-        </g>
-
-        <!-- walls -->
-        <g class="walls">
-          <path class="part d" pathLength="1" d="M300 40V170M480 40V170M660 40V170M900 40V170M420 230V340M640 230V340M900 230V340"/>
-          <path class="part d" pathLength="1" d="M40 170H150M186 170H430M466 170H610M646 170H750M786 170H1136M1184 170H1240M40 230H200M236 230H500M536 230H740M776 230H1136M1184 230H1240"/>
-          <path class="door d" pathLength="1" d="M150 170A36 36 0 0 1 186 134M186 170V134M430 170A36 36 0 0 1 466 134M466 170V134M610 170A36 36 0 0 1 646 134M646 170V134M750 170A36 36 0 0 1 786 134M786 170V134M1136 170A24 24 0 0 1 1160 146M1160 170V146M1184 170A24 24 0 0 0 1160 146M200 230A36 36 0 0 0 236 266M236 230V266M500 230A36 36 0 0 0 536 266M536 230V266M740 230A36 36 0 0 0 776 266M776 230V266"/>
-          <path class="wall d" pathLength="1" d="M40 40H1240V340H40Z"/>
-        </g>
-
-        <!-- room labels -->
-        <g class="rl" data-p>
-          <text data-r="reception" x="52" y="160">Reception</text><text data-r="c1" x="312" y="160">Consult 1</text><text data-r="c2" x="492" y="160">Consult 2</text><text data-r="lab" x="672" y="160">Lab</text><text data-r="ot" id="ot-l" x="912" y="160">OT</text>
-          <text x="60" y="205">Corridor</text>
-          <text data-r="recovery" x="52" y="334">Recovery</text><text data-r="store" x="432" y="334">Store</text><text data-r="procedure" x="652" y="334">Procedure</text><text data-r="staff" x="912" y="334">Staff</text>
-        </g>
-
-        <!-- the photo lands in its room -->
-        <g class="ot" data-p>
-          <g clip-path="url(#ot-clip)" class="ot__ph">
-            <svg x="900" y="40" width="340" height="130" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="#ph-ceiling"/></svg>
-            <rect x="900" y="152" width="340" height="18" fill="#000" fill-opacity=".62"/>
-            <text class="stamp-t" x="910" y="165">5:37 PM · Site 2 · Floor 1 · OT</text>
-          </g>
-          <rect class="ot__ring" x="900" y="40" width="340" height="130" fill="none"/>
-        </g>
-        <g class="tg" data-p>
-          <rect x="908" y="186" width="66" height="24" rx="2"/><text x="941" y="202" text-anchor="middle">Ceiling</text>
-          <rect x="982" y="186" width="104" height="24" rx="2" class="tg--c"/><text x="1034" y="202" text-anchor="middle">Critical zone</text>
-        </g>
-
-        <!-- the message that travels -->
-        <path class="lead d" pathLength="1" d="M1160 404V176"/>
-        <rect class="dot" x="1156" y="400" width="8" height="8" rx="1"/>
-        <g class="bub" data-p>
-          <rect x="900" y="404" width="340" height="56" rx="6"/>
-          <text class="say" x="918" y="430">ceiling grid done OT</text>
-          <text class="bub__t" x="1222" y="448" text-anchor="end">5:37 PM</text>
-        </g>
-        <g class="sug" data-p>
-          <text x="880" y="437" text-anchor="end">Suggested: doctor, tonight 9 PM</text>
-          <path d="M890 432H898M894 428L898 432L894 436"/>
-        </g>
-
-        <!-- title block -->
-        <g class="tb" data-p>
-          <path d="M40 404H300V460H40Z"/><path d="M40 432H300"/>
-          <text x="52" y="422">Sample clinic · Floor 1</text><text x="52" y="450">Sample drawing · not to scale</text>
-        </g>
-
-        <!-- rooms answer the pointer; replay sits in the title block row -->
-        <g class="rooms" aria-hidden="true">
-          <rect class="room" data-r="reception" x="40" y="40" width="260" height="130"/><rect class="room" data-r="c1" x="300" y="40" width="180" height="130"/><rect class="room" data-r="c2" x="480" y="40" width="180" height="130"/><rect class="room" data-r="lab" x="660" y="40" width="240" height="130"/><rect class="room" data-r="ot" x="900" y="40" width="340" height="130"/>
-          <rect class="room" data-r="recovery" x="40" y="230" width="380" height="110"/><rect class="room" data-r="store" x="420" y="230" width="220" height="110"/><rect class="room" data-r="procedure" x="640" y="230" width="260" height="110"/><rect class="room" data-r="staff" x="900" y="230" width="340" height="110"/>
-        </g>
-        <g class="rp" data-p role="button" tabindex="0" aria-label="Replay the drawing">
-          <rect x="440" y="2" width="88" height="28" rx="2"/><path d="M456 16a6 6 0 1 0 2-4.4M458 8v4h4"/><text x="472" y="20">Replay</text>
-        </g>
-      </svg>
-    </figure>
-</section>
-
-<!-- 1b. Try it -->
-<section class="sec try wrap" id="demo" data-ch="3" aria-labelledby="try-h">
-  <div class="try__head">
-    <h2 class="h2" id="try-h" data-reveal>Send one. See it filed.</h2>
-    <p class="body" data-reveal>Pick a sample message, change who it goes to, then approve it.</p>
-  </div>
-
-  <div class="work">
-    <div class="picker" role="group" aria-label="Choose a sample message">
-      <span class="picker__ind" aria-hidden="true"></span>
-      <button class="chip" type="button" aria-pressed="true" data-sample="ceiling">Ceiling photo</button>
-      <button class="chip" type="button" aria-pressed="false" data-sample="glass">Glass delivery</button>
-      <button class="chip" type="button" aria-pressed="false" data-sample="voice">Hindi voice note</button>
+<!-- 3. The dot becomes the head office every update fans out from -->
+<section class="stage st-how" id="how" aria-labelledby="how-h">
+  <div class="stage__pin">
+    <div class="fan" role="img" aria-label="One update fans out from VeriHO: filed to the project record, a reply to the supervisor, the doctor's report at 9 pm, and procurement and the head right away. Drawn as blocks hanging on green lines from one dot.">
+      <canvas class="stage__cv" aria-hidden="true"></canvas>
     </div>
+    <span class="fan__hub" aria-hidden="true"></span>
+    <div class="wrap fan__words">
+      <h2 class="fan__h" id="how-h"><span class="fan__l">One photo from site goes <b>to the project record</b> <span aria-hidden="true">&mdash;</span></span> <span class="fan__r">and to <b>every person who needs it</b>, without anyone forwarding it.</span></h2>
+    </div>
+    <p class="sample fan__s">Sample. Point at a block, or click it.</p>
+  </div>
+</section>
 
-    <div class="filing">
-      <div class="side">
-        <p class="side__cap">Supervisor sends on WhatsApp</p>
-        <div class="bubble" id="h-bubble">
-          <div class="bubble__media" id="h-bubble-media">
-            <figure class="photo">
-              <svg viewBox="0 0 400 300" role="img" aria-label="Sample photo: a ceiling grid with some tiles still missing"><use href="#ph-ceiling"/></svg>
-              <figcaption class="stamp">5:37 PM · Site 2 · Floor 1 · OT</figcaption>
-            </figure>
+<!-- 4. Every update has an address: three sheets, exploded, come together into the record -->
+<section class="stage st-addr" id="address" aria-labelledby="addr-h">
+  <div class="stage__pin wrap addr">
+    <h2 class="h2 addr__h" id="addr-h">Every update has an address.</h2>
+    <div class="insp" role="group" aria-label="A sample update in VeriHO, from the site down to the WhatsApp message it came from">
+      <div class="insp__space">
+        <div class="insp__layer insp__base">
+          <p class="insp__crumbs"><span class="is-on">Site 2</span><span>OT, floor 1</span><span>Ceiling</span><span>5:37 PM update</span><span>WhatsApp message</span></p>
+          <div class="insp__tbl">
+              <div class="insp__v is-on" data-i="0"><p class="insp__cap">Today by zone</p><table><tbody><tr class="is-hot"><td>OT</td><td>4 updates</td><td>Critical</td></tr><tr><td>Reception</td><td>3 updates</td><td>General</td></tr><tr><td>Consult 1</td><td>2 updates</td><td>General</td></tr><tr><td>5 more zones</td><td>5 updates</td><td></td></tr></tbody></table></div>
+              <div class="insp__v" data-i="1"><p class="insp__cap">Trades in the OT today</p><table><tbody><tr class="is-hot"><td>Ceiling</td><td>2 updates</td><td>Grid done</td></tr><tr><td>Electrical</td><td>1 update</td><td>Conduits in</td></tr><tr><td>Glass</td><td>1 update</td><td>Waiting</td></tr><tr class="is-empty"><td></td><td></td><td></td></tr></tbody></table></div>
+              <div class="insp__v" data-i="2"><p class="insp__cap">Ceiling updates</p><table><tbody><tr class="is-hot"><td>5:37 PM</td><td>Photo</td><td>Grid done</td></tr><tr><td>11:02 AM</td><td>Photo</td><td>Grid started</td></tr><tr><td>Yesterday</td><td>Voice note</td><td>Hangers fixed</td></tr><tr class="is-empty"><td></td><td></td><td></td></tr></tbody></table></div>
+              <div class="insp__v" data-i="3"><p class="insp__cap">Who sees it</p><table><tbody><tr class="is-hot"><td>Doctor</td><td>Tonight's report</td><td>Suggested</td></tr><tr><td>Procurement</td><td>Now, on WhatsApp</td><td>Not needed</td></tr><tr><td>Head</td><td>Now, on WhatsApp</td><td>Not needed</td></tr><tr><td>Project record</td><td>Always</td><td>Filed</td></tr></tbody></table></div>
+              <div class="insp__v" data-i="4"><p class="insp__cap">Kept as it was sent</p><table><tbody><tr class="is-hot"><td>Text</td><td>ceiling grid done OT</td><td></td></tr><tr><td>Photo</td><td>5:37 PM, whole</td><td></td></tr><tr><td>Place</td><td>Site 2, floor 1, OT</td><td></td></tr><tr><td>Reply</td><td>Got it. Filed to Site 2.</td><td></td></tr></tbody></table></div>
           </div>
-          <p class="bubble__text" id="h-caption">ceiling grid done OT</p>
-          <p class="bubble__time data" id="h-time">5:37 PM</p>
+          <i class="insp__post"></i><i class="insp__post"></i><i class="insp__post"></i><i class="insp__post"></i>
+        </div>
+        <div class="insp__layer insp__mid">
+          <div class="insp__fig">
+              <div class="insp__v is-on" data-i="0"><p class="insp__cap">Site 2 · Sample clinic</p><p class="insp__big">Day 20</p><dl class="insp__stats"><div><dt>Updates today</dt><dd>14</dd></div><div><dt>Need a person</dt><dd>2</dd></div><div><dt>Last update</dt><dd>5:41 PM</dd></div><div><dt>Supervisors</dt><dd>3</dd></div><div><dt>Floors</dt><dd>2</dd></div><div><dt>Doctor's report</dt><dd>9 PM</dd></div></dl></div>
+              <div class="insp__v" data-i="1"><p class="insp__cap">Zone · Floor 1</p><p class="insp__big">OT</p><dl class="insp__stats"><div><dt>Zone</dt><dd>Critical</dd></div><div><dt>Trades today</dt><dd>3</dd></div><div><dt>Updates today</dt><dd>4</dd></div><div><dt>Last update</dt><dd>5:37 PM</dd></div><div><dt>Supervisor</dt><dd>Om</dd></div><div><dt>Doctor sees</dt><dd>Approved only</dd></div></dl></div>
+              <div class="insp__v" data-i="2"><p class="insp__cap">Trade · OT</p><p class="insp__big">Ceiling</p><dl class="insp__stats"><div><dt>Updates today</dt><dd>2</dd></div><div><dt>Photos</dt><dd>2</dd></div><div><dt>Voice notes</dt><dd>0</dd></div><div><dt>Status</dt><dd>Grid done</dd></div><div><dt>Next</dt><dd>Tiles</dd></div><div><dt>Planned day</dt><dd>22</dd></div></dl></div>
+              <div class="insp__v" data-i="3"><p class="insp__cap">Update · 5:37 PM</p><p class="insp__big">To the doctor</p><figure class="insp__ph"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#ph-ceiling"/></svg></figure><dl class="insp__stats"><div><dt>Suggested</dt><dd>Doctor</dd></div><div><dt>When</dt><dd>Tonight, 9 PM</dd></div><div><dt>Tags</dt><dd>Ceiling, critical</dd></div><div><dt>Waiting for</dt><dd>Coordinator</dd></div><div><dt>Photo</dt><dd>Kept whole</dd></div><div><dt>Note</dt><dd>1 line</dd></div></dl></div>
+              <div class="insp__v" data-i="4"><p class="insp__cap">Source · WhatsApp</p><p class="insp__big insp__big--q">“ceiling grid done OT”</p><dl class="insp__stats"><div><dt>From</dt><dd>Om, supervisor</dd></div><div><dt>Received</dt><dd>5:37 PM</dd></div><div><dt>Photo</dt><dd>1 of 1</dd></div><div><dt>Edited</dt><dd>Never</dd></div><div><dt>Language</dt><dd>English</dd></div><div><dt>Reply sent</dt><dd>Filed to Site 2</dd></div></dl></div>
+          </div>
+        </div>
+        <div class="insp__layer insp__top">
+          <ol class="insp__list">
+              <li class="insp__row is-on"><b class="data">1</b><span class="insp__rn">Site 2<small>Project</small></span><span class="insp__rv data">Day 20 of 45</span></li>
+              <li class="insp__row"><b class="data">2</b><span class="insp__rn">OT, floor 1<small>Zone</small></span><span class="insp__rv data">Critical</span></li>
+              <li class="insp__row"><b class="data">3</b><span class="insp__rn">Ceiling<small>Trade</small></span><span class="insp__rv data">2 today</span></li>
+              <li class="insp__row"><b class="data">4</b><span class="insp__rn">5:37 PM update<small>Photo and note</small></span><span class="insp__rv data">To the doctor</span></li>
+              <li class="insp__row"><b class="data">5</b><span class="insp__rn">WhatsApp message<small>Source, Om</small></span><span class="insp__rv data">5:37 PM</span></li>
+          </ol>
         </div>
       </div>
-
-      <div class="wire" aria-hidden="true"><span class="wire__dot"></span></div>
-
-      <div class="side">
-        <p class="side__cap">VeriHO files it</p>
-        <article class="rec" id="h-rec" aria-live="polite">
-          <div class="rec__media" id="h-rec-media">
-            <figure class="photo">
-              <svg viewBox="0 0 400 300" role="img" aria-label="Sample photo: a ceiling grid with some tiles still missing"><use href="#ph-ceiling"/></svg>
-              <figcaption class="stamp">5:37 PM · Site 2 · Floor 1 · OT</figcaption>
-            </figure>
-          </div>
-          <p class="rec__note" id="h-note">Ceiling grid finished in the OT.</p>
-          <ul class="tags" id="h-tags">
-            <li class="tag tag--trade">Ceiling</li>
-            <li class="tag tag--critical">Critical zone</li>
-          </ul>
-          <div class="routes" role="group" aria-label="Send to">
-            <span class="routes__label">Send to</span>
-            <button class="route" type="button" aria-pressed="true" data-route="doctor">Doctor</button>
-            <button class="route" type="button" aria-pressed="false" data-route="procurement">Procurement</button>
-            <button class="route" type="button" aria-pressed="false" data-route="head">Head</button>
-          </div>
-          <div class="rec__foot">
-            <button class="btn btn--primary" type="button" id="h-approve">Approve</button>
-            <p class="rec__result" id="h-result"></p>
-          </div>
-        </article>
-      </div>
     </div>
-    <p class="sample">Sample data.</p>
+    <div class="addr__side">
+      <p class="addr__n data"><span>1</span> / 5</p>
+      <div class="addr__steps" aria-live="polite">
+          <div class="addr__step is-on"><h3>Every update belongs to a site</h3><p>Each photo, voice note or text is filed to the project it came from, with the day the build is on.</p></div>
+          <div class="addr__step"><h3>Then to a room</h3><p>VeriHO tags the zone, so a critical room like the OT stands apart from a corridor.</p></div>
+          <div class="addr__step"><h3>Then to a trade</h3><p>Ceiling, glass, electrical: each update carries its trade, so one job can be followed across the day.</p></div>
+          <div class="addr__step"><h3>It says who needs it</h3><p>VeriHO suggests the doctor, procurement or the head. The coordinator confirms in one click.</p></div>
+          <div class="addr__step"><h3>And it leads back to the message</h3><p>Open any update and you see what the supervisor sent, exactly as they sent it.</p></div>
+      </div>
+      <p class="sample">Sample data.</p>
+    </div>
   </div>
 </section>
 
-<!-- 4. Coordinator -->
-<section class="sec conf wrap" id="confirm" data-ch="4" aria-labelledby="conf-h">
-  <p class="chap"><span class="chap__l" aria-hidden="true"></span><span class="chap__d" aria-hidden="true"></span><b>04</b><span>One person confirms it</span></p>
-  <div class="conf__main">
-  <div class="conf__text">
-    <h2 class="h2" id="conf-h" data-reveal>Nothing reaches the doctor until the coordinator says so.</h2>
-    <p data-reveal class="body">Each update is one card: the photo, a one-line note, tags, and who VeriHO suggests. Change a suggestion in one tap. Approve sends it on. Hold keeps it back.</p>
-    <p data-reveal class="body body--muted">VeriHO learns from the coordinator's last reviews, so its suggestions get better. Autopilot stays off until the coordinator switches it on, and a meter shows how often suggestions are accepted unchanged.</p>
+<!-- 5. Every site, one head office: the words come together, the dot lands as the full stop, the sites join -->
+<section class="stage st-sites" id="sites" aria-labelledby="sites-h">
+  <div class="stage__pin">
+    <div class="ring" role="img" aria-label="Nine sample sites, drawn as small blocks, come together around one head office, drawn as a large cube, joined by thin green lines.">
+      <canvas class="stage__cv" aria-hidden="true"></canvas>
+    </div>
+    <h2 class="sites__h" id="sites-h"><span class="sl sl--1"><span class="sw">Every</span> <span class="sw">site,</span></span> <span class="sl sl--2"><span class="sw">one</span> <span class="sw">head</span> <span class="sw">office<i class="stop" aria-hidden="true"></i><span class="vh">.</span></span></span></h2>
+    <p class="lab sites__lab" aria-hidden="true">9 sites &rarr; 1 head office</p>
+    <div class="wrap sites__rail">
+      <ol class="sflow" aria-label="From site to doctor">
+        <li><b>Send</b><span>A photo, voice note or location on WhatsApp.</span></li>
+        <li><b>File</b><span>Filed to the project, with its trade and zone.</span></li>
+        <li><b>Suggest</b><span>VeriHO suggests who needs it.</span></li>
+        <li><b>Confirm</b><span>The coordinator confirms in one click.</span></li>
+        <li><b>Report</b><span>The doctor gets the day at about 9 pm.</span></li>
+      </ol>
+    </div>
   </div>
+</section>
 
+<!-- 6. One person confirms: the dot drops, and branches to three people -->
+<section class="stage st-net" id="confirm" aria-labelledby="net-h">
+  <div class="stage__pin">
+    <div class="net" role="img" aria-label="An update waits with the coordinator. Once approved it branches three ways: procurement and the head right away, the doctor in tonight's report.">
+      <canvas class="stage__cv" aria-hidden="true"></canvas>
+    </div>
+    <span class="net__hub" aria-hidden="true"></span>
+    <div class="wrap net__in">
+      <h2 class="net__h" id="net-h">Nothing reaches the doctor <em>until the coordinator says so.</em></h2>
+      <p class="net__p">Each update waits as one card. Approve sends it on. Hold keeps it back. Autopilot stays off until the coordinator switches it on.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec inboxsec wrap" id="inbox-sec" aria-labelledby="inbox-h">
+  <div class="inboxsec__text">
+    <h2 class="h2" id="inbox-h" data-reveal>Try the inbox.</h2>
+    <p data-reveal class="body">Change a suggestion in one tap, then approve it or hold it. VeriHO learns from the coordinator's last reviews, and a meter shows how often its suggestions are accepted unchanged.</p>
+  </div>
   <div class="inbox" id="inbox">
     <div class="inbox__head">
       <h3 class="inbox__title">Inbox <span class="data" id="in-count">3 to review</span></h3>
@@ -379,20 +273,10 @@
     <p class="inbox__log" id="in-log" aria-live="polite"></p>
     <p class="sample">Sample data.</p>
   </div>
-
-  </div>
-
-  <div class="conf__fan">
-    <p class="lab">Once it is approved</p>
-    <div class="cubes cubes--fan" data-cubes="fan" role="img" aria-label="Once the coordinator approves an update, it goes into the doctor's daily report, to procurement and the head right away, and to the project record. Drawn as blocks hanging from one green dot.">
-      <canvas aria-hidden="true"></canvas>
-    </div>
-  </div>
 </section>
 
 <!-- 5. Planner -->
-<section class="band band--sunken" id="planner" data-ch="5" aria-labelledby="plan-h"><div class="sec plan wrap">
-  <p class="chap"><span class="chap__l" aria-hidden="true"></span><span class="chap__d" aria-hidden="true"></span><b>05</b><span>Meanwhile, the order dates count themselves back</span></p>
+<section class="band band--sunken" id="planner" aria-labelledby="plan-h"><div class="sec plan wrap">
   <div class="plan__text">
     <h2 class="h2" id="plan-h" data-reveal>Order dates, counted back for you.</h2>
     <p data-reveal class="body">When an order comes in, the coordinator picks a template. VeriHO builds the tasks and the materials list. For each material it counts back from the day it must be on site to the day it must be ordered.</p>
@@ -419,14 +303,25 @@
   </div>
 </div></section>
 
-<!-- 6. The head -->
-<section class="band on-dark panel" id="head" data-ch="6" aria-labelledby="head-h"><span class="panel__bg" aria-hidden="true"></span><div class="sec head wrap">
-  <p class="chap"><span class="chap__l" aria-hidden="true"></span><span class="chap__d" aria-hidden="true"></span><b>06</b><span>The head sees only what needs a person</span></p>
-  <div class="head__text">
-    <h2 class="h2" id="head-h" data-reveal>A quiet screen when nothing is wrong.</h2>
-    <p data-reveal class="body">The head sees only what needs a person: an order that is late, a site that sent nothing today, an issue, a decision waiting. Sites that are fine fold into one line.</p>
+<!-- 8. The head: the page turns dark, nine records, one green -->
+<section class="band on-dark" id="head" data-thread aria-labelledby="head-h">
+  <div class="stage st-office" id="office">
+    <div class="stage__pin">
+      <div class="office" role="img" aria-label="Nine sample sites drawn as nine records. Eight are quiet. One, in green, needs a person.">
+        <canvas class="stage__cv" aria-hidden="true"></canvas>
+      </div>
+      <span class="office__foot" aria-hidden="true"></span>
+      <div class="wrap office__in">
+        <h2 class="h2 office__h" id="head-h">A quiet screen when nothing is wrong.</h2>
+        <div class="office__steps" aria-live="polite">
+          <div class="office__step is-on"><p class="lab">9 sites</p><p>Every site sends all day. The head does not read it all.</p></div>
+          <div class="office__step"><p class="lab">8 on track</p><p>Sites that are fine fold into one line.</p></div>
+          <div class="office__step"><p class="lab">1 needs a person</p><p>An order that is late, a site that sent nothing, a decision waiting. Only these come to the head.</p></div>
+        </div>
+      </div>
+    </div>
   </div>
-
+  <div class="sec head wrap">
   <div class="exc" id="exc">
     <div class="exc__head"><h3 class="exc__title">Today <span class="data" id="ex-count">3 need you</span></h3></div>
     <ul class="rows" id="ex-rows">
@@ -455,11 +350,11 @@
     <ul class="fold__list" id="fold-list" hidden></ul>
     <p class="sample">Sample data.</p>
   </div>
-</div></section>
+  </div>
+</section>
 
 <!-- 7. The doctor -->
-<section class="sec doc wrap" id="report" data-ch="7" aria-labelledby="doc-h">
-  <p class="chap"><span class="chap__l" aria-hidden="true"></span><span class="chap__d" aria-hidden="true"></span><b>07</b><span>At about 9 pm, the doctor gets the day</span></p>
+<section class="sec doc wrap" id="report" aria-labelledby="doc-h">
   <div class="doc__text">
     <h2 class="h2" id="doc-h" data-reveal>The doctor gets one link each evening.</h2>
     <p data-reveal class="body">At about 9 pm, the doctor gets a link on WhatsApp. It opens on today, with no login. It shows the updates the coordinator approved, which day the build is on, and anything waiting for a decision.</p>
@@ -516,24 +411,22 @@
   </dl>
 </section>
 
-<!-- 9. Close -->
-<section class="close on-dark panel" id="contact" aria-labelledby="close-h">
-  <span class="panel__bg" aria-hidden="true"></span>
-  <div class="wrap close__in">
-    <h2 class="h1 close__h" id="close-h" data-split>See it on your own sites.</h2>
-    <div class="close__side"><div class="cubes cubes--mark" data-cubes="mark" role="img" aria-label="Nine records, one of them green: the one that needs you."><canvas aria-hidden="true"></canvas></div>
-      <p class="lede" data-reveal>Book a walkthrough and we will show VeriHO with a project like yours.</p>
-      <div class="actions" data-reveal>
-        <a class="btn btn--primary" id="cta" href="mailto:veriart.tec@gmail.com?subject=VeriHO%20walkthrough">Book a walkthrough</a>
-        <button class="link link--btn" type="button" id="copy" data-email="veriart.tec@gmail.com">Copy the email address</button>
-      </div>
-      <p class="vh" id="copy-s" role="status"></p>
+<!-- 11. Close: the thread lands one last time -->
+<section class="fin" id="contact" data-thread aria-labelledby="close-h">
+  <div class="wrap fin__in">
+    <span class="fin__dot" aria-hidden="true"></span>
+    <p class="lab fin__lab">A walkthrough</p>
+    <h2 class="fin__h" id="close-h" data-split>See it on your own sites.</h2>
+    <p class="fin__p" data-reveal>We will show VeriHO with a project like yours.</p>
+    <div class="actions" data-reveal>
+      <a class="btn btn--ink" id="cta" href="mailto:veriart.tec@gmail.com?subject=VeriHO%20walkthrough">Book a walkthrough</a>
+      <button class="link link--btn" type="button" id="copy" data-email="veriart.tec@gmail.com">Copy the email address</button>
     </div>
+    <p class="vh" id="copy-s" role="status"></p>
   </div>
 </section>
 </main>
 
-<div class="thread" aria-hidden="true"><i></i><b></b></div>
 
 <footer class="foot on-dark">
   <div class="wrap foot__in">
@@ -553,8 +446,10 @@
 <script src="/vendor/gsap.min.js"></script>
 <script src="/vendor/lenis.min.js"></script>
 <script src="/vendor/ScrollTrigger.min.js"></script>
+<script src="/iso.js"></script>
+<script src="/thread.js"></script>
 <script src="/field.js"></script>
-<script src="/cubes.js"></script>
+<script src="/scenes.js"></script>
 <script src="/site.js"></script>
 </body>
 </html>
