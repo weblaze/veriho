@@ -1,11 +1,12 @@
 /* Hero scene, on a loop: on the left a cloud of loose cubes keeps tumbling (photos, voice notes and texts from many
-   sites); one by one they fly right along thin green lines and snap together into a record; each record joins the
-   line of filed records and moves off to the right. It never stops, scrolled or not. Pointer: the cloud parts around
+   sites); every few seconds part of it comes together into the VeriHO mark, holds, and breaks apart again. One by
+   one cubes fly right along thin green lines and snap together into a record; each record joins the line of filed
+   records and moves off to the right. It never stops, scrolled or not. Pointer: the cloud parts around
    it, a record lifts and names itself in a chip with corner marks. Reduced motion: one still frame. */
 (() => {
   const cv = document.getElementById("field"), slot = document.querySelector(".field__slot");
   if (!cv || !slot || !window.Iso || !window.VH) return;
-  const { clamp, ease, lerp, PAPER, GREEN, SHAPES, fromUV, kit, fit, brackets } = window.Iso;
+  const { clamp, ease, lerp, PAPER, GREEN, palMix, SHAPES, fromUV, kit, fit, brackets } = window.Iso;
   const ctx = cv.getContext("2d"), K = kit(ctx), hero = cv.closest(".hero");
   const calm = VH.calm, fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const green = getComputedStyle(document.documentElement).getPropertyValue("--thread").trim() || "#0e9174";
@@ -22,7 +23,7 @@
   /* the cloud: where each loose cube lives, how it tumbles */
   const CLOUD = Array.from({ length: 120 }, () => {
     const r = Math.sqrt(rnd()), th = rnd() * 6.283;
-    return { u: r * Math.cos(th), v: r * Math.sin(th) * 0.92, z: 0.4 + rnd() * 4.6, a: rnd() * 6.28, spin: (rnd() - 0.5) * 1.1, sp: 0.25 + rnd() * 0.5, ph: rnd() * 6.28, w: 0.3 + rnd() * 0.16, ox: 0, oy: 0, push: 0 };
+    return { u: r * Math.cos(th), v: r * Math.sin(th) * 0.92, z: 0.4 + rnd() * 4.6, a: rnd() * 6.28, spin: (rnd() - 0.5) * 1.1, sp: 0.25 + rnd() * 0.5, ph: rnd() * 6.28, w: 0.3 + rnd() * 0.16, d: rnd(), ox: 0, oy: 0, push: 0 };
   });
 
   let W = 0, H = 0, dpr = 1, U = 100, uA = 40, uC = 18, rU = 14, rV = 9, spd = 3, gap = 7;
@@ -53,16 +54,38 @@
   };
 
   /* a cloud cube's place at time t, in world units */
+  const MARK = 9.2;
+  /* how far the mark has formed: the rest of the cloud widens into a ring round it while it holds */
+  const ring = (t) => { const ph = t % MARK; return clamp(ease((ph - 2.2) / 1.6) - ease((ph - 6.7) / 1.4)); };
   const cloudAt = (c, t) => {
-    const u = uC + c.u * rU + Math.sin(t * c.sp + c.ph) * 0.5, v = c.v * rV + Math.cos(t * c.sp * 0.8 + c.ph) * 0.45;
+    const g = c.mk ? 0 : ring(t) * 0.7, rr = 1 + g * (1 - Math.abs(c.u) * 0.4);
+    const u = uC + c.u * rU * rr + Math.sin(t * c.sp + c.ph) * 0.5, v = c.v * rV * rr + Math.cos(t * c.sp * 0.8 + c.ph) * 0.45;
     const [x, y] = fromUV(u, v);
     return { x: x + c.ox, y: y + c.oy, z: c.z + Math.sin(t * c.sp * 1.3 + c.ph) * 0.35 + c.push * 0.8, a: c.a + t * c.spin + c.push * t * 0.6 };
+  };
+
+  /* the mark: the first 36 cloud cubes, four to a cell of the 3 x 3 grid, the top right cell green as in the logo */
+  CLOUD.slice(0, 36).forEach((c, i) => {
+    const cell = Math.floor(i / 4), col = cell % 3, row = Math.floor(cell / 3), q = i % 4;
+    c.mk = { x: col * 3 + (q % 2) - 3.5, y: row * 3 + Math.floor(q / 2) - 3.5, one: col === 2 && row === 0 };
+  });
+  const markW = (c, t) => {
+    if (!c.mk) return 0;
+    const ph = t % MARK;
+    return clamp(ease((ph - 2.2 - c.d * 0.6) / 1.1) - ease((ph - 6.7 - c.d * 0.5) / 1.0));
+  };
+  /* where a cloud cube really is: its tumbling place, pulled into the mark while the mark holds */
+  const cubeAt = (c, t) => {
+    const p = cloudAt(c, t), m = markW(c, t);
+    if (m <= 0) return { ...p, m: 0 };
+    const [mx, my] = fromUV(uC, 0), hold = clamp(((t % MARK) - 3.6) / 0.5) * (1 - clamp(((t % MARK) - 6.4) / 0.4));
+    return { x: lerp(p.x, mx + c.mk.x, m), y: lerp(p.y, my + c.mk.y, m), z: lerp(p.z, 1.6 + Math.sin(t * 1.4) * 0.12 + (c.mk.one ? hold * 0.7 : 0), m), a: p.a * (1 - m), m };
   };
 
   const FLY = 1.15, T0 = 6 * per;
   const frame = (tt) => {
     if (!watch.on) return;
-    const t = calm ? 40 : tt + T0;
+    const t = calm ? MARK * 5 + 5 : tt + T0;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.lineJoin = "round";
     const items = [], streaks = [];
@@ -70,14 +93,15 @@
     /* the cloud parts around the pointer and drifts back */
     CLOUD.forEach((c, i) => {
       if (W < 821 && i > 64) return;
-      const p = cloudAt(c, t), sp = K.proj(p.x, p.y, p.z);
+      const p = cubeAt(c, t), sp = K.proj(p.x, p.y, p.z);
       let tx = 0, ty = 0, push = 0;
       if (ptr.on && fine) {
         const dx = sp[0] - ptr.x, dy = sp[1] - ptr.y, d = Math.hypot(dx, dy), R = 140;
         if (d < R && d > 0.1) { const f = 1 - d / R, g = fromUV((dx / d) * f * 4.2, (dy / d) * f * 5); tx = g[0]; ty = g[1]; push = f; }
       }
       c.ox += (tx - c.ox) * 0.08; c.oy += (ty - c.oy) * 0.08; c.push += (push - c.push) * 0.08;
-      items.push({ x: p.x, y: p.y, z: p.z, hw: c.w, h: c.w * 1.6, a: p.a, pal: PAPER, al: 1 });
+      const hw = lerp(c.w, 0.46, p.m);
+      items.push({ x: p.x, y: p.y, z: p.z, hw, h: lerp(c.w * 1.6, 0.93, p.m), a: p.a, pal: c.mk && c.mk.one ? palMix(PAPER, GREEN, p.m) : PAPER, al: c.mk ? 1 : 1 - ring(t) * 0.5 });
     });
 
     /* the records: record k is finished at time k * per, then rides right at a steady pace */
@@ -97,7 +121,7 @@
         let x = bx + c[0] - cx, y = by + c[1] - cy, z = c[2] + lift, a = 0;
         if (f < 1) {
           /* in flight: from its place in the cloud, along an arc, squaring up as it lands */
-          const src = CLOUD[(k * 7 + j * 13) % CLOUD.length], p0 = cloudAt(src, launch), e = ease(f);
+          const src = CLOUD[(k * 7 + j * 13) % CLOUD.length], p0 = cubeAt(src, launch), e = ease(f);
           x = lerp(p0.x, ax + c[0] - cx, e); y = lerp(p0.y, ay + c[1] - cy, e); z = lerp(p0.z, c[2], e) + Math.sin(Math.PI * f) * 2.2; a = p0.a * (1 - e);
           if (j % 2 === 0) streaks.push([K.proj(p0.x, p0.y, p0.z + 0.5), K.proj(x, y, z + 0.5), Math.sin(Math.PI * f)]);
         } else rec.cubes++;
